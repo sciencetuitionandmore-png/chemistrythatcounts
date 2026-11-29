@@ -35,6 +35,7 @@ ul.more{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:re
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}footer .in{max-width:1000px;margin:0 auto;padding:18px 20px}
 .unit h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.unit h2 small{font-size:.9rem;color:var(--muted);font-weight:600}
 .pill.oq{background:#F1ECFB;color:#5B3FA8}@media (prefers-color-scheme:dark){.pill.oq{background:#2A2340;color:#C9B9F2}}
+.player.yt{display:block;text-decoration:none}.player.yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.player.yt .ytbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#FF0033;color:#fff;font-weight:800;padding:12px 22px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.35);white-space:nowrap}.player.yt:hover .ytbtn{background:#cc0029}
 .vids{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.vids{grid-template-columns:1fr}}.vids h3{margin:0 0 8px;font-size:1.1rem}
 .soon{aspect-ratio:16/9;border-radius:14px;background:var(--brand);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;gap:10px}.soon b{font-size:1.15rem}.soon a{color:#fff}
 ul.chk{margin:0;padding:0;list-style:none}ul.chk li{padding:8px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px}ul.chk code{font:800 .85rem Nunito,sans-serif;color:var(--coral-txt);min-width:7.5em}
@@ -60,10 +61,6 @@ ul.chk{margin:0;padding:0;list-style:none}ul.chk li{padding:8px 0;border-bottom:
 <h2>More International GCSE Chemistry topics</h2><ul class="more"><li class=on><a href="/oxfordaqa/igcse-3-1-atomic-structure.html">3.1 Atomic Structure</a></li><li><a href="/oxfordaqa/igcse-3-2-structure-and-bonding.html">3.2 Structure and Bonding</a></li><li><a href="/oxfordaqa/igcse-3-3-chemical-changes.html">3.3 Chemical Changes</a></li><li><a href="/oxfordaqa/igcse-3-4-chemical-analysis.html">3.4 Chemical Analysis</a></li><li><a href="/oxfordaqa/igcse-3-5-acids-bases-and-salts.html">3.5 Acids, Bases and Salts</a></li><li><a href="/oxfordaqa/igcse-3-6-quantitative-chemistry.html">3.6 Quantitative Chemistry</a></li><li><a href="/oxfordaqa/igcse-3-7-periodic-table-trends.html">3.7 Periodic Table Trends</a></li><li><a href="/oxfordaqa/igcse-3-8-rates-and-equilibrium.html">3.8 Rates and Equilibrium</a></li><li><a href="/oxfordaqa/igcse-3-9-energy-changes.html">3.9 Energy Changes</a></li><li><a href="/oxfordaqa/igcse-3-10-organic-chemistry.html">3.10 Organic Chemistry</a></li></ul>
 <div class="nav2"><span></span><a class="btn" href="/oxfordaqa/igcse-3-2-structure-and-bonding.html">Next: Structure and Bonding →</a></div>
 </main>
-<script>
-document.querySelectorAll('ol.ch a[data-t]').forEach(a=>a.addEventListener('click',e=>{const f=document.getElementById(a.dataset.f);if(!f||!f.contentWindow)return;e.preventDefault();
-f.contentWindow.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[+a.dataset.t,true]}),'*');f.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*');f.scrollIntoView({behavior:'smooth',block:'center'});}));
-</script>
 <footer><div class="in">Free revision for OxfordAQA International GCSE and International AS and A-level Chemistry. Original resources, not endorsed by OxfordAQA. · Questions? <a href="mailto:sciencetuitionandmore@gmail.com">sciencetuitionandmore@gmail.com</a> · <a href="/">chemistrythatcounts.com</a></div></footer>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "929baccc464547199f036c627800920a"}'></script>
 </body>
