@@ -217,6 +217,12 @@ footer{background:var(--brand);color:var(--on-brand-muted);padding:32px 0 44px;f
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer a{color:var(--on-brand)}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:18px}
+.cc{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--surface);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:18px 18px 16px;transition:transform .15s,border-color .15s}
+.cc:hover{transform:translateY(-3px);border-color:var(--c)}.cc .board{font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
+.cc h3{margin:0;font-size:1.25rem}.cc .code{font-weight:700;color:var(--muted);font-size:.92rem}.cc p{margin:4px 0 0;font-size:.92rem}.cc .go{margin-top:auto;padding-top:10px;font-weight:800}
+@media (min-width:1100px){.courses{grid-template-columns:repeat(5,1fr)}}
+.cc.i{--c:var(--igcse)}.cc.a{--c:var(--ial)}.cc.o{--c:#6B4FBB}
 </style>
 <style>
 .ask{margin-top:40px;padding:22px clamp(16px,3vw,28px);border-radius:14px;border:2px solid var(--line);background:var(--surface)}
@@ -244,10 +250,9 @@ footer a{color:var(--on-brand)}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Chemistry That Counts home"><svg viewBox="0 0 240 260" width="34" aria-hidden="true"><path d="M58 182 Q89 170 120 182 T182 182 A62 62 0 0 1 58 182 Z" fill="#F2937A"/><path d="M100 30 L140 30 M108 30 L108 104 A72 72 0 1 0 132 104 L132 30" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M98 210 L114 224 L144 196" fill="none" stroke="#1F5E66" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="128" cy="146" r="6" fill="#F2937A"/><circle cx="113" cy="126" r="4.5" fill="#F2937A"/></svg><span class="wm"><b>chemistry</b><span>that counts</span></span></a>
     <nav class="links" aria-label="Main">
-      <a href="#students">Students</a>
-      <a href="#teachers">Teachers</a>
-      <a href="/oxfordaqa/">OxfordAQA</a>
-      <a class="opt" href="#videos">Videos</a>
+      <a href="#courses">Courses</a>
+      <a class="opt" href="/videos/">Videos</a>
+      <a href="#teachers">Shop</a>
       <a href="#blog">Blog</a>
       <a class="opt" href="/qa.html">Q&amp;A</a>
     </nav>
@@ -261,10 +266,10 @@ footer a{color:var(--on-brand)}
     <div class="wrap">
       <div>
         <h1>See the chemistry happen. <span class="gold">Then make every mark count.</span></h1>
-        <p class="lead">Virtual core practicals, animations, summary videos and step-by-step exam walkthroughs for Pearson Edexcel International GCSE and International A Level Chemistry, plus recap and exam-question videos for OxfordAQA International GCSE, AS and A-level Chemistry.</p>
+        <p class="lead">Free revision videos, virtual practicals, animations and step-by-step exam walkthroughs for international chemistry courses from Pearson Edexcel and OxfordAQA.</p>
         <div class="cta">
-          <a class="btn solid" href="#students">I'm a student</a>
-          <a class="btn ghost" href="#teachers">I teach or tutor</a>
+          <a class="btn solid" href="#courses">Choose your course</a>
+          <a class="btn ghost" href="#teachers">Teaching resources</a>
         </div>
       </div>
       <div class="fan" aria-hidden="true">
@@ -286,103 +291,11 @@ footer a{color:var(--on-brand)}
     </div>
   </div>
 
-  <!-- STUDENTS -->
-  <section id="students">
+  <!-- COURSES -->
+  <section id="courses"><span id="students"></span>
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>For students</h2>
-          <p class="muted">Choose your course. Everything here is free.</p>
-        </div>
-        <div class="switch" role="tablist" aria-label="Course">
-          <button role="tab" id="tab-igcse" aria-controls="igcse" aria-selected="true" style="--c:var(--igcse)">IGCSE · Years 10–11</button>
-          <button role="tab" id="tab-ial" aria-controls="ial" aria-selected="false" style="--c:var(--ial)">IAL · Years 12–13</button>
-        </div>
-      </div>
-
-      <div class="course" id="igcse" role="tabpanel" aria-labelledby="tab-igcse">
-        <div class="course-intro">
-          <h3>International GCSE Chemistry</h3>
-          <p class="muted">Pearson Edexcel modular course, Years 10 and 11.</p>
-        </div>
-        <div class="grid4">
-          <a class="card" data-link="igcseLabs" href="#"><span class="tag"><small>8</small>Vl</span><h3>Core practical labs</h3><p class="muted">Do each practical on screen, record results, then try the exam practice tab.</p><span class="go">Open the labs →</span></a>
-          <a class="card" data-link="igcseAnimations" href="#"><span class="tag"><small>12</small>An</span><h3>Animations</h3><p class="muted">Watch particles move in bonding, rates, cracking and more.</p><span class="go">Watch →</span></a>
-          <a class="card" data-link="igcseExam" href="#"><span class="tag"><small>8</small>Ex</span><h3>How to answer exam questions</h3><p class="muted">Pick your year and topic, then build the answer one mark at a time.</p><span class="go">Start →</span></a>
-          <a class="card" data-link="igcseVideos" href="#"><span class="tag"><small>30</small>Sv</span><h3>Summary videos</h3><p class="muted">Four-minute recaps with subtitles, each with a free one-page cheat sheet.</p><span class="go">Watch →</span></a>
-        </div>
-        <div class="block">
-          <h4 id="igcse-labs">Core practicals</h4>
-          <p class="muted" style="font-size:.95rem">Choose a practical to open its virtual lab.</p>
-          <div class="units"><div><p class="muted">Year 10</p><ul class="cp-list"><li><a href="labs/igcse-cp1-paper-chromatography.html"><b>CP1</b>Paper chromatography<span class="open">Open →</span></a></li><li><a href="labs/igcse-cp2-formula-of-a-metal-oxide.html"><b>CP2</b>Formula of a metal oxide<span class="open">Open →</span></a></li><li><a href="labs/igcse-cp4-acids-and-metals.html"><b>CP4</b>Acids and metals<span class="open">Open →</span></a></li><li><a href="labs/igcse-cp5-copperii-sulfate-crystals.html"><b>CP5</b>Copper(II) sulfate crystals<span class="open">Open →</span></a></li><li><a href="labs/igcse-cp6-temperature-changes.html"><b>CP6</b>Temperature changes<span class="open">Open →</span></a></li></ul></div><div><p class="muted">Year 11</p><ul class="cp-list"><li><a href="labs/igcse-cp3-oxygen-in-air.html"><b>CP3</b>Oxygen in air<span class="open">Open →</span></a></li><li><a href="labs/igcse-cp7-marble-chips-and-rate.html"><b>CP7</b>Marble chips and rate<span class="open">Open →</span></a></li><li><a href="labs/igcse-cp8-catalysts-and-hydrogen-peroxide.html"><b>CP8</b>Catalysts and hydrogen peroxide<span class="open">Open →</span></a></li></ul></div></div>
-          <h4 id="igcse-animations" style="margin-top:24px">Animations</h4>
-          <div class="units"><div><p class="muted">Year 10</p><ul class="cp-list"><li><a href="anims/igcse-diffusion.html"><b>Y10</b>Diffusion<span class="open">Open →</span></a></li><li><a href="anims/igcse-metal-displacement.html"><b>Y10</b>Metal displacement<span class="open">Open →</span></a></li><li><a href="anims/igcse-redox-reactions.html"><b>Y10</b>Redox reactions<span class="open">Open →</span></a></li><li><a href="anims/igcse-rusting-and-rust-prevention.html"><b>Y10</b>Rusting and rust prevention<span class="open">Open →</span></a></li><li><a href="anims/igcse-energetics.html"><b>Y10</b>Energetics<span class="open">Open →</span></a></li><li><a href="anims/igcse-crude-oil-distillation.html"><b>Y10</b>Crude oil distillation<span class="open">Open →</span></a></li><li><a href="anims/igcse-cracking-alkanes-and-alkenes.html"><b>Y10</b>Cracking, alkanes and alkenes<span class="open">Open →</span></a></li><li><a href="anims/igcse-pollutants-and-climate-change.html"><b>Y10</b>Pollutants and climate change<span class="open">Open →</span></a></li></ul></div><div><p class="muted">Year 11</p><ul class="cp-list"><li><a href="anims/igcse-bonding.html"><b>Y11</b>Bonding<span class="open">Open →</span></a></li><li><a href="anims/igcse-structure-and-properties.html"><b>Y11</b>Structure and properties<span class="open">Open →</span></a></li><li><a href="anims/igcse-collision-theory-and-rates.html"><b>Y11</b>Collision theory and rates<span class="open">Open →</span></a></li><li><a href="anims/igcse-polymerisation.html"><b>Y11</b>Polymerisation<span class="open">Open →</span></a></li></ul></div></div>
-          <h4 id="igcse-exam" style="margin-top:24px">How to answer exam questions</h4>
-          <p class="muted" style="font-size:.95rem">Pick your year and topic, then build the answer one mark at a time.</p>
-          <div class="units"><div><p class="muted">Year 10</p><ul class="cp-list"><li><a href="exam/igcse-principles-of-chemistry-part-1.html"><b>Y10</b>Principles of chemistry 1<span class="open">Open →</span></a></li><li><a href="exam/igcse-inorganic-chemistry-part-1.html"><b>Y10</b>Inorganic chemistry 1<span class="open">Open →</span></a></li><li><a href="exam/igcse-physical-chemistry-part-1.html"><b>Y10</b>Physical chemistry 1<span class="open">Open →</span></a></li><li><a href="exam/igcse-organic-chemistry-part-1.html"><b>Y10</b>Organic chemistry 1<span class="open">Open →</span></a></li></ul></div><div><p class="muted">Year 11</p><ul class="cp-list"><li><a href="exam/igcse-principles-of-chemistry-part-2.html"><b>Y11</b>Principles of chemistry 2<span class="open">Open →</span></a></li><li><a href="exam/igcse-inorganic-chemistry-part-2.html"><b>Y11</b>Inorganic chemistry 2<span class="open">Open →</span></a></li><li><a href="exam/igcse-physical-chemistry-part-2.html"><b>Y11</b>Physical chemistry 2<span class="open">Open →</span></a></li><li><a href="exam/igcse-organic-chemistry-part-2.html"><b>Y11</b>Organic chemistry 2<span class="open">Open →</span></a></li></ul></div></div>
-          <h4 id="igcse-cheatsheets" style="margin-top:24px">Cheat sheets</h4>
-          <p class="muted" style="font-size:.95rem">A free one-page summary for each video: key points, key words, common mistakes and a quick check.</p>
-          <div class="units"><div><p class="muted">Year 10</p><ul class="cp-list"><li><a href="sheets/igcse-acids-alkalis-neutralisation.html"><b>PDF</b>Acids, alkalis and neutralisation<span class="open">Open →</span></a></li><li><a href="sheets/igcse-alkanes-and-alkenes.html"><b>PDF</b>Alkanes and alkenes<span class="open">Open →</span></a></li><li><a href="sheets/igcse-atomic-structure-isotopes.html"><b>PDF</b>Atomic structure and isotopes<span class="open">Open →</span></a></li><li><a href="sheets/igcse-concentration.html"><b>PDF</b>Concentration of solutions<span class="open">Open →</span></a></li><li><a href="sheets/igcse-cracking.html"><b>PDF</b>Cracking<span class="open">Open →</span></a></li><li><a href="sheets/igcse-crude-oil.html"><b>PDF</b>Crude oil and fractional distillation<span class="open">Open →</span></a></li><li><a href="sheets/igcse-diffusion-and-dilution.html"><b>PDF</b>Diffusion and dilution<span class="open">Open →</span></a></li><li><a href="sheets/igcse-metal-displacement.html"><b>PDF</b>Displacement reactions of metals<span class="open">Open →</span></a></li><li><a href="sheets/igcse-mixtures-and-separation.html"><b>PDF</b>Elements, compounds, mixtures and separation<span class="open">Open →</span></a></li><li><a href="sheets/igcse-empirical-formula-yield.html"><b>PDF</b>Empirical formula and percentage yield<span class="open">Open →</span></a></li><li><a href="sheets/igcse-energetics.html"><b>PDF</b>Energy changes in reactions<span class="open">Open →</span></a></li><li><a href="sheets/igcse-formulae-and-equations.html"><b>PDF</b>Formulae and balancing equations<span class="open">Open →</span></a></li><li><a href="sheets/igcse-gases-in-the-air.html"><b>PDF</b>Gases in the air and tests for gases<span class="open">Open →</span></a></li><li><a href="sheets/igcse-intro-to-organic.html"><b>PDF</b>Introduction to organic chemistry<span class="open">Open →</span></a></li><li><a href="sheets/igcse-ionic-and-covalent-bonding.html"><b>PDF</b>Ionic and covalent bonding<span class="open">Open →</span></a></li><li><a href="sheets/igcse-making-salts.html"><b>PDF</b>Making salts and solubility rules<span class="open">Open →</span></a></li><li><a href="sheets/igcse-moles-and-reacting-masses.html"><b>PDF</b>Moles and reacting masses<span class="open">Open →</span></a></li><li><a href="sheets/igcse-redox.html"><b>PDF</b>Oxidation and reduction<span class="open">Open →</span></a></li><li><a href="sheets/igcse-paper-chromatography.html"><b>PDF</b>Paper chromatography<span class="open">Open →</span></a></li><li><a href="sheets/igcse-pollutants-climate-change.html"><b>PDF</b>Pollutants and climate change<span class="open">Open →</span></a></li><li><a href="sheets/igcse-rusting.html"><b>PDF</b>Rusting and how to prevent it<span class="open">Open →</span></a></li><li><a href="sheets/igcse-states-of-matter.html"><b>PDF</b>States of matter<span class="open">Open →</span></a></li><li><a href="sheets/igcse-structure-and-properties.html"><b>PDF</b>Structure and properties<span class="open">Open →</span></a></li><li><a href="sheets/igcse-periodic-table.html"><b>PDF</b>The Periodic Table and electron configuration<span class="open">Open →</span></a></li></ul></div><div><p class="muted">Year 11</p><ul class="cp-list"><li><a href="sheets/igcse-addition-polymerisation.html"><b>PDF</b>Addition polymerisation<span class="open">Open →</span></a></li><li><a href="sheets/igcse-chemical-tests.html"><b>PDF</b>Chemical tests for ions<span class="open">Open →</span></a></li><li><a href="sheets/igcse-group-1-alkali-metals.html"><b>PDF</b>Group 1 – the alkali metals<span class="open">Open →</span></a></li><li><a href="sheets/igcse-group-7-halogens.html"><b>PDF</b>Group 7 – the halogens<span class="open">Open →</span></a></li><li><a href="sheets/igcse-rates-of-reaction.html"><b>PDF</b>Rates of reaction and reversible reactions<span class="open">Open →</span></a></li><li><a href="sheets/igcse-reversible-reactions-equilibrium.html"><b>PDF</b>Reversible reactions and dynamic equilibrium<span class="open">Open →</span></a></li></ul></div></div>
-          <h4 style="margin-top:20px">Summary videos</h4>
-          <div class="chips"><span class="chip">Diffusion</span><span class="chip">Acids, alkalis and neutralisation</span><span class="chip">Bonding</span><span class="chip">Structure and properties</span><span class="chip">Energetics</span><span class="chip">Crude oil</span><span class="chip">Cracking</span><span class="chip">Alkanes and alkenes</span><span class="chip">Gases and gas tests</span><span class="chip">Group 1</span><span class="chip">Group 7</span><span class="chip">Metal displacement</span><span class="chip">Redox</span><span class="chip">Rust prevention</span><span class="chip">Rates of reaction</span><span class="chip">Polymerisation</span><span class="chip">Pollutants and climate change</span></div>
-        </div>
-      </div>
-
-      <div class="course ial" id="ial" role="tabpanel" aria-labelledby="tab-ial" hidden>
-        <div class="course-intro">
-          <h3>International A Level Chemistry</h3>
-          <p class="muted">Pearson Edexcel IAL, Units 1 to 6.</p>
-        </div>
-        <div class="grid4">
-          <a class="card" data-link="ialLabs" href="#"><span class="tag"><small>16</small>Vl</span><h3>Core practical labs</h3><p class="muted">All 16 core practicals: do the experiment, record results, interpret, exam practice.</p><span class="go">Open the labs →</span></a>
-          <a class="card" data-link="ialAnimations" href="#"><span class="tag"><small>23</small>An</span><h3>Animations</h3><p class="muted">Mechanisms, orbitals, equilibria and complexes, with spec points shown.</p><span class="go">Watch →</span></a>
-          <a class="card" data-link="ialExam" href="#"><span class="tag"><small>20</small>Ex</span><h3>How to answer exam questions</h3><p class="muted">Step-by-step walkthroughs, a "Your turn" question and an "I can…" checklist per topic.</p><span class="go">Start →</span></a>
-          <a class="card" data-link="ialVideos" href="#"><span class="tag"><small>84</small>Sv</span><h3>Summary videos</h3><p class="muted">Short recaps for every IAL theory unit: Units 1, 2, 4 and 5.</p><span class="go">Watch →</span></a>
-        </div>
-        <div class="block">
-          <h4 id="ial-practicals">Core practicals</h4>
-          <p class="muted" style="font-size:.95rem">Choose a practical to open its virtual lab.</p>
-          <div class="units">
-            <div>
-              <p class="muted">AS · Unit 3</p>
-              <ul class="cp-list">
-                <li><a href="labs/cp1-molar-volume.html"><b>CP1</b>Molar volume of a gas<span class="open">Open →</span></a></li>
-                <li><a href="labs/cp2-hess-law.html"><b>CP2</b>Hess's law<span class="open">Open →</span></a></li>
-                <li><a href="labs/cp3-hcl-titration.html"><b>CP3</b>Concentration of HCl<span class="open">Open →</span></a></li>
-                <li><a href="labs/cp4-standard-solution.html"><b>CP4</b>Standard solution<span class="open">Open →</span></a></li>
-                <li><a href="labs/cp5-halogenoalkane-hydrolysis.html"><b>CP5</b>Hydrolysis of halogenoalkanes<span class="open">Open →</span></a></li>
-                <li><a href="labs/cp6-chlorination-2-methylpropan-2-ol.html"><b>CP6</b>Chlorination of 2-methylpropan-2-ol<span class="open">Open →</span></a></li>
-                <li><a href="labs/cp7-oxidation-propan-1-ol.html"><b>CP7</b>Oxidation of propan-1-ol<span class="open">Open →</span></a></li>
-                <li><a href="labs/cp8-unknowns-as.html"><b>CP8</b>AS unknowns<span class="open">Open →</span></a></li>
-              </ul>
-            </div>
-            <div>
-              <p class="muted">A2 · Unit 6</p>
-              <ul class="cp-list">
-                <li><a href="labs/cp9-rates-iodine-propanone.html"><b>CP9</b>Rate of the iodine–propanone reaction<span class="open">Open →</span></a></li>
-                <li><a href="labs/cp10-activation-energy.html"><b>CP10</b>Activation energy<span class="open">Open →</span></a></li>
-                <li><a href="labs/cp11-ka-weak-acid.html"><b>CP11</b><span>K<sub>a</sub> of a weak acid</span><span class="open">Open →</span></a></li>
-                <li><a href="labs/cp12-electrochemical-cells.html"><b>CP12</b>Electrochemical cells<span class="open">Open →</span></a></li>
-                <li><a href="labs/cp13-redox-titrations.html"><b>CP13</b>Redox titrations<span class="open">Open →</span></a></li>
-                <li><a href="labs/cp14-transition-metal-complex.html"><b>CP14</b>Preparing a transition metal complex<span class="open">Open →</span></a></li>
-                <li><a href="labs/cp15-unknowns-a2.html"><b>CP15</b>A2 unknowns<span class="open">Open →</span></a></li>
-                <li><a href="labs/cp16-aspirin.html"><b>CP16</b>Preparation of aspirin<span class="open">Open →</span></a></li>
-              </ul>
-            </div>
-          </div>
-          <h4 id="ial-animations" style="margin-top:24px">Animations by unit</h4>
-          <div class="units"><div><p class="muted">Unit 1</p><ul class="cp-list"><li><a href="anims/ial-electron-configuration.html"><b>U1</b>Electron configuration<span class="open">Open →</span></a></li><li><a href="anims/ial-ionisation-energies.html"><b>U1</b>Ionisation energies<span class="open">Open →</span></a></li><li><a href="anims/ial-shapes-of-molecules.html"><b>U1</b>Shapes of molecules<span class="open">Open →</span></a></li><li><a href="anims/ial-bonding-continuum.html"><b>U1</b>Bonding continuum<span class="open">Open →</span></a></li><li><a href="anims/ial-polar-molecules.html"><b>U1</b>Polar molecules<span class="open">Open →</span></a></li><li><a href="anims/ial-free-radical-substitution.html"><b>U1</b>Free radical substitution<span class="open">Open →</span></a></li><li><a href="anims/ial-electrophilic-addition.html"><b>U1</b>Electrophilic addition<span class="open">Open →</span></a></li></ul></div><div><p class="muted">Unit 2</p><ul class="cp-list"><li><a href="anims/ial-intermolecular-forces.html"><b>U2</b>Intermolecular forces<span class="open">Open →</span></a></li><li><a href="anims/ial-collision-theory.html"><b>U2</b>Collision theory<span class="open">Open →</span></a></li><li><a href="anims/ial-le-chateliers-principle.html"><b>U2</b>Le Chatelier<span class="open">Open →</span></a></li><li><a href="anims/ial-nucleophilic-substitution.html"><b>U2</b>Nucleophilic substitution<span class="open">Open →</span></a></li><li><a href="anims/ial-elimination-vs-substitution.html"><b>U2</b>Elimination vs substitution<span class="open">Open →</span></a></li></ul></div><div><p class="muted">Unit 4</p><ul class="cp-list"><li><a href="anims/ial-rate-equations.html"><b>U4</b>Rate equations<span class="open">Open →</span></a></li><li><a href="anims/ial-ph-curves-and-buffers.html"><b>U4</b>pH curves and buffers<span class="open">Open →</span></a></li><li><a href="anims/ial-optical-isomerism.html"><b>U4</b>Optical isomerism<span class="open">Open →</span></a></li><li><a href="anims/ial-nucleophilic-addition.html"><b>U4</b>Nucleophilic addition<span class="open">Open →</span></a></li><li><a href="anims/ial-esters-and-acyl-chlorides.html"><b>U4</b>Esters and acyl chlorides<span class="open">Open →</span></a></li></ul></div><div><p class="muted">Unit 5</p><ul class="cp-list"><li><a href="anims/ial-electrochemical-cells.html"><b>U5</b>Electrochemical cells<span class="open">Open →</span></a></li><li><a href="anims/ial-colour-of-complexes.html"><b>U5</b>Colour of complexes<span class="open">Open →</span></a></li><li><a href="anims/ial-ligand-exchange.html"><b>U5</b>Ligand exchange<span class="open">Open →</span></a></li><li><a href="anims/ial-electrophilic-substitution.html"><b>U5</b>Electrophilic substitution<span class="open">Open →</span></a></li><li><a href="anims/ial-condensation-polymers.html"><b>U5</b>Condensation polymers<span class="open">Open →</span></a></li><li><a href="anims/ial-organic-reaction-map.html"><b>Map</b>Organic reaction map<span class="open">Open →</span></a></li></ul></div></div>
-          <h4 id="ial-exam" style="margin-top:24px">How to answer exam questions</h4>
-          <p class="muted" style="font-size:.95rem">Step-by-step walkthroughs for every topic.</p>
-          <div class="units"><div><p class="muted">Unit 1</p><ul class="cp-list"><li><a href="exam/ial-topic-1.html"><b>T1</b>Calculations<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-2.html"><b>T2</b>Atomic Structure<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-3.html"><b>T3</b>Bonding and Structure<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-4.html"><b>T4</b>Alkanes<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-5.html"><b>T5</b>Alkenes<span class="open">Open →</span></a></li></ul></div><div><p class="muted">Unit 2</p><ul class="cp-list"><li><a href="exam/ial-topic-6.html"><b>T6</b>Energetics<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-7.html"><b>T7</b>Intermolecular Forces<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-8.html"><b>T8</b>Redox and Groups<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-9.html"><b>T9</b>Kinetics and Equilibria<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-10.html"><b>T10</b>Halogenoalkanes, Alcohols and Spectra<span class="open">Open →</span></a></li></ul></div><div><p class="muted">Unit 4</p><ul class="cp-list"><li><a href="exam/ial-topic-11.html"><b>T11</b>Kinetics<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-12.html"><b>T12</b>Entropy and Energetics<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-13.html"><b>T13</b>Chemical Equilibria<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-14.html"><b>T14</b>Acid–Base Equilibria<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-15.html"><b>T15</b>Carbonyls, Acids and Chirality<span class="open">Open →</span></a></li></ul></div><div><p class="muted">Unit 5</p><ul class="cp-list"><li><a href="exam/ial-topic-16.html"><b>T16</b>Redox Equilibria<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-17.html"><b>T17</b>Transition Metals<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-18.html"><b>T18</b>Arenes<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-19.html"><b>T19</b>Organic Nitrogen<span class="open">Open →</span></a></li><li><a href="exam/ial-topic-20.html"><b>T20</b>Organic Synthesis<span class="open">Open →</span></a></li></ul></div></div>
-
-        </div>
-      </div>
-      <div class="block" id="oxfordaqa" style="margin-top:28px">
-        <h4>OxfordAQA International Chemistry</h4>
-        <p class="muted" style="font-size:.95rem">Studying OxfordAQA? Every topic has a recap video, an exam-questions video, the checklist and the chapter in your Student Book.</p>
-        <div class="grid4"><a class="card" href="/oxfordaqa/#as"><span class="tag"><small>16</small>Tp</span><h3>International AS</h3><p class="muted">9620 · Units 1 and 2: 32 videos, checklists, examiner tips and Student Book pages.</p><span class="go">Open →</span></a><a class="card" href="/oxfordaqa/#a2"><span class="tag"><small>19</small>Tp</span><h3>International A-level (A2)</h3><p class="muted">9620 · Units 3, 4 and 5: 38 videos, checklists, examiner tips and Student Book pages.</p><span class="go">Open →</span></a><a class="card" href="/oxfordaqa/#igcse"><span class="tag"><small>10</small>Tp</span><h3>International GCSE</h3><p class="muted">9202: 20 videos, checklists, examiner tips and Student Book pages.</p><span class="go">Open →</span></a></div>
-      </div>
+      <div class="sec-head"><div><h2>Choose your course</h2><p class="muted">Everything for students is free. Pick your exam board and level.</p></div></div>
+      <div class="courses"><a class="cc i" href="/courses/edexcel-igcse.html"><span class="board">Pearson Edexcel</span><h3>International GCSE</h3><span class="code">4CH1 · Years 10–11</span><p class="muted">30 videos with cheat sheets · 8 virtual practicals · 12 animations · exam walkthroughs</p><span class="go">Open →</span></a><a class="cc a" href="/courses/edexcel-ial.html"><span class="board">Pearson Edexcel</span><h3>International A Level</h3><span class="code">Units 1–6 · Years 12–13</span><p class="muted">83 videos · 16 virtual practicals · 23 animations · 20 exam walkthrough topics</p><span class="go">Open →</span></a><a class="cc o" href="/courses/oxfordaqa-igcse.html"><span class="board">OxfordAQA</span><h3>International GCSE</h3><span class="code">9202</span><p class="muted">10 topics · 20 recap and exam-question videos · Student Book pages</p><span class="go">Open →</span></a><a class="cc o" href="/courses/oxfordaqa-as.html"><span class="board">OxfordAQA</span><h3>International AS</h3><span class="code">9620 · Units 1–2</span><p class="muted">16 topics · 32 recap and exam-question videos · Student Book pages</p><span class="go">Open →</span></a><a class="cc o" href="/courses/oxfordaqa-a-level.html"><span class="board">OxfordAQA</span><h3>International A-level</h3><span class="code">9620 · Units 3–5</span><p class="muted">19 topics · 38 recap and exam-question videos · Student Book pages</p><span class="go">Open →</span></a></div>
     </div>
   </section>
 
@@ -496,13 +409,13 @@ footer a{color:var(--on-brand)}
 <script>
 /* ---------- Links: fill any empty ones and they switch on ---------- */
 const LINKS = {
-  igcseLabs: "#igcse-labs",
-  igcseAnimations: "#igcse-animations",
-  igcseExam: "#igcse-exam",
+  igcseLabs: "/courses/edexcel-igcse.html#practicals",
+  igcseAnimations: "/courses/edexcel-igcse.html#animations",
+  igcseExam: "/courses/edexcel-igcse.html#exam",
   igcseVideos: "https://www.youtube.com/playlist?list=PLXNSZeFW1zzI",
-  ialLabs: "#ial-practicals",
-  ialAnimations: "#ial-animations",
-  ialExam: "#ial-exam",
+  ialLabs: "/courses/edexcel-ial.html#practicals",
+  ialAnimations: "/courses/edexcel-ial.html",
+  ialExam: "/courses/edexcel-ial.html",
   ialVideos: "https://www.youtube.com/playlist?list=PLKt7kQm350Ps",
   tes: "https://www.tes.com/teaching-resources/shop/chemistrythatcounts",
   tesPosters: "https://www.tes.com/teaching-resource/resource-13663243",
@@ -572,7 +485,7 @@ const POSTS = [
 <h2>2. When the lab goes wrong: back-up data</h2>
 <p>Sometimes the results are useless, a student is absent, or the school simply doesn’t have the equipment. Students still need to practise the analysis, because that is what the exam tests. Two options:</p>
 <ul>
-<li><b>The free virtual labs.</b> Every <a href="#ial-practicals">IAL core practical virtual lab</a> lets students “do” the experiment, record realistic results, and then work through the analysis and exam questions.</li>
+<li><b>The free virtual labs.</b> Every <a href="/courses/edexcel-ial.html#practicals">IAL core practical virtual lab</a> lets students “do” the experiment, record realistic results, and then work through the analysis and exam questions.</li>
 <li><b>A dry-lab sheet.</b> Give students a set of results and the questions. Here is a short example for Core Practical 9.</li>
 </ul>
 <p><b>Sample data (illustrative): iodine–propanone.</b> 10.0 cm<sup>3</sup> samples were quenched and titrated with sodium thiosulfate.</p>
@@ -607,7 +520,7 @@ const POSTS = [
 </ul>
 
 <div class="callout"><b>Teachers:</b> my TES shop has ready-to-use worksheets for the IAL core practicals, with mark-scheme checklists. <a href="${LINKS.tes}" target="_blank" rel="noopener">Visit the shop →</a></div>
-<div class="callout"><b>Students:</b> try any of the 16 <a href="#ial-practicals">free virtual labs</a>, then read <a href="#post-core-practicals">how to revise a core practical you’ve never done</a>.</div>`
+<div class="callout"><b>Students:</b> try any of the 16 <a href="/courses/edexcel-ial.html#practicals">free virtual labs</a>, then read <a href="#post-core-practicals">how to revise a core practical you’ve never done</a>.</div>`
   },
   {
     slug: "ial-chemistry-unit-1-unit-4-30-day-revision-plan",
@@ -668,7 +581,7 @@ const POSTS = [
 </ul>
 
 <h2>Ready to boost your grade?</h2>
-<div class="callout"><b>For students:</b> watch the complete <a href="${LINKS.ytIalAll}" target="_blank" rel="noopener">IAL Unit 1 and Unit 4 video playlist</a> to revise tricky ideas on the go. For the core practicals, try the <a href="#ial-practicals">free virtual labs</a>.</div>
+<div class="callout"><b>For students:</b> watch the complete <a href="${LINKS.ytIalAll}" target="_blank" rel="noopener">IAL Unit 1 and Unit 4 video playlist</a> to revise tricky ideas on the go. For the core practicals, try the <a href="/courses/edexcel-ial.html#practicals">free virtual labs</a>.</div>
 <div class="callout"><b>For teachers:</b> looking for ready-to-use January mock materials? The IAL Unit 1 and Unit 4 exam practice bundles in my <a href="${LINKS.tes}" target="_blank" rel="noopener">TES shop</a> include mark-scheme checklists and printable reaction maps.</div>`
   },
   {
@@ -1427,8 +1340,8 @@ function route(){
   }
   navBlog.removeAttribute("aria-current");
   document.title = DEFAULT_TITLE;
-  if (h === "ial" || h.startsWith("ial-")) showCourse("ial");
-  else if (h === "igcse" || h.startsWith("igcse-")) showCourse("igcse");
+  const MOVED = {"igcse":"/courses/edexcel-igcse.html","igcse-labs":"/courses/edexcel-igcse.html#practicals","igcse-animations":"/courses/edexcel-igcse.html#animations","igcse-exam":"/courses/edexcel-igcse.html#exam","igcse-cheatsheets":"/courses/edexcel-igcse.html","ial":"/courses/edexcel-ial.html","ial-practicals":"/courses/edexcel-ial.html#practicals","ial-animations":"/courses/edexcel-ial.html","ial-exam":"/courses/edexcel-ial.html","oxfordaqa":"/courses/oxfordaqa-as.html"};
+  if (MOVED[h]) { location.replace(MOVED[h]); return; }
   const wasHidden = home.hidden;
   home.hidden = false; list.hidden = true; single.hidden = true;
   if (wasHidden || !routedOnce) {
