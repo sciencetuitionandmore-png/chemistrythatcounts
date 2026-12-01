@@ -1,0 +1,552 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests for positive ions · chemistry that counts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>:root{
+--paper:#f2f5f8; --sheet:#ffffff; --ink:#1c2736; --muted:#5a6878; --line:#cdd6df;
+--bench:#e4eaf0; --accent:#1F5E66; --accent-soft:var(--tint,#E3EFEE); --good:#1d7a46; --bad:#b3261e;
+--glass:#7d8fa3; --glass-hi:rgba(255,255,255,.75);
+--display:"Nunito","Segoe UI",system-ui,sans-serif;
+--body:"Nunito","Segoe UI",system-ui,sans-serif;
+color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.5 var(--body);padding:20px 16px 48px;overflow-x:hidden}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(1.5rem,4.5vw,2.2rem);font-weight:700;color:var(--accent)}
+h2{font-size:1.3rem;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 .step{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h3{font-size:1rem;font-weight:600}
+p{margin:0;max-width:68ch}
+header{display:flex;flex-direction:column;gap:8px}
+.ref{font:600 .9rem var(--display);color:var(--muted)}
+.lede{color:var(--ink)}
+details.safety{background:var(--sheet);border:1px solid var(--line);border-left:5px solid var(--bad);border-radius:10px;padding:8px 14px;max-width:68ch}
+details.safety summary{cursor:pointer;font:600 .95rem var(--display);color:var(--bad)}
+details.safety ul{margin:8px 0 4px;padding-left:1.2em;font-size:.95rem}
+section.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:20px clamp(12px,3vw,26px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.bench{background:var(--bench);border-radius:12px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px}
+.bench-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.side{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (max-width:740px){.bench{grid-template-columns:minmax(0,1fr)}}
+.shelf-label{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.item{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--sheet);border:2px solid var(--line);border-radius:12px;padding:6px 4px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);font:inherit;min-width:0}
+.item svg{width:46px;height:58px;display:block;pointer-events:none}
+.item .nm{font-size:.76rem;font-weight:700;line-height:1.2;text-align:center;pointer-events:none}
+.item.selected{border-color:var(--accent);background:var(--accent-soft)}
+.item.used{opacity:.5}
+.item:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:.85rem;color:var(--muted)}
+.scene{background:var(--sheet);border:2px dashed transparent;border-radius:12px;padding:4px;position:relative}
+.scene.armed{border-color:var(--accent);cursor:pointer}
+.scene.over{border-color:var(--accent);background:var(--accent-soft)}
+.scene:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.scene svg{width:100%;height:auto;display:block}
+.glass{fill:none;stroke:var(--glass);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.shine{fill:none;stroke:var(--glass-hi);stroke-width:4;stroke-linecap:round}
+.metal{stroke:#4b5563;stroke-width:4;stroke-linecap:round;fill:none}
+.lbl{font:600 12px var(--display);fill:var(--muted);text-anchor:middle}
+.liq{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1s ease,fill 1.6s ease}
+.fade{transition:opacity .9s ease}
+.hide{display:none}
+.drip{animation:drip .7s ease-in infinite}
+@keyframes drip{from{transform:translateY(0);opacity:1}to{transform:translateY(34px);opacity:0}}
+.fall{animation:fall .8s ease-in forwards}
+@keyframes fall{from{transform:translateY(-30px);opacity:1}to{transform:translateY(60px);opacity:0}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .25s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(1)}to{transform:scaleY(.86)}}
+.steam{animation:steam 1.8s ease-out infinite;opacity:0}
+@keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.7}100%{transform:translateY(-30px);opacity:0}}
+.stir{transform-box:fill-box;transform-origin:50% 0;animation:stir .5s ease-in-out 4 alternate}
+@keyframes stir{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.msg{border-radius:10px;padding:10px 12px;background:var(--sheet);border:1px solid var(--line);font-size:.95rem;min-height:3.2em}
+.msg.hint{background:#fff5e2;border-color:#d9a441}
+.msg.ok{background:#e7f4ec;border-color:var(--good)}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:600 .95rem var(--display);padding:9px 16px;border-radius:10px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;touch-action:manipulation}
+.btn.ghost{background:var(--sheet);color:var(--accent)}
+.btn.sm{font-size:.85rem;padding:7px 12px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.method{background:var(--sheet);border-radius:12px;padding:12px 14px}
+.method ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:m;display:flex;flex-direction:column;gap:7px;font-size:.88rem;line-height:1.35}
+.method li{display:flex;gap:8px;align-items:flex-start;color:var(--muted)}
+.method li::before{counter-increment:m;content:counter(m);flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 .72rem var(--display);background:var(--sheet)}
+.method li.now{color:var(--ink);font-weight:700}
+.method li.now::before{border-color:var(--accent);color:var(--accent)}
+.method li.done{color:var(--ink)}
+.method li.done::before{content:"\2713";background:var(--good);border-color:var(--good);color:#fff}
+.readings{background:var(--sheet);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.readings .r{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:2px 0}
+.readings .r b{font-family:var(--display);font-variant-numeric:tabular-nums}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
+thead th{background:var(--accent-soft);font-family:var(--display);font-weight:600;font-size:.84rem}
+tbody th{background:#f6f6fd;font-weight:700}
+input[type=number]{font:inherit;font-size:.95rem;width:6.5em;padding:5px 6px;border-radius:8px;border:2px solid var(--line);background:var(--sheet);color:var(--ink)}
+select{font:inherit;font-size:.92rem;padding:4px 6px;border-radius:8px;border:2px solid var(--line);background:var(--sheet);color:var(--ink);margin:2px;max-width:100%}
+.ok{border-color:var(--good)!important;box-shadow:0 0 0 2px var(--good)}
+.wrong{border-color:var(--bad)!important;box-shadow:0 0 0 2px var(--bad)}
+.score{font-weight:700}
+.score.good{color:var(--good)}
+.score.bad{color:var(--bad)}
+.calc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:#fbfcfd}
+.calc .line{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.note{font-size:.88rem;color:var(--muted)}
+ol.qs{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:16px}
+ol.qs li{max-width:72ch}
+.mc{display:flex;flex-direction:column;gap:4px;margin-top:6px;border-radius:10px;padding:4px 6px;border:2px solid transparent}
+.mc label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.mc input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin-top:2px}
+.foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+@media (max-width:520px){body{font-size:16px}.item svg{width:40px;height:50px}}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ptabs{display:flex;flex-wrap:wrap;gap:10px}
+.ptabs button{flex:1 1 200px;font:700 1.05rem var(--display);padding:13px 20px;border-radius:999px;border:2px solid var(--accent);background:var(--sheet);color:var(--accent);cursor:pointer;touch-action:manipulation}
+.ptabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+.ptabs button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.panel{display:flex;flex-direction:column;gap:22px;min-width:0}
+.exbar{position:sticky;top:0;z-index:5;background:var(--accent);color:#fff;font:600 1rem var(--display);padding:10px 14px;border-radius:10px;font-variant-numeric:tabular-nums}
+.exlist{display:flex;flex-direction:column;gap:14px}
+.exq{border:1px solid var(--line);border-radius:12px;padding:14px clamp(12px,2.5vw,18px);background:#fbfcfd;display:flex;flex-direction:column;gap:10px;min-width:0}
+.exq-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.exq-ref{font:700 .85rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--accent)}
+.exq-mk{font-size:.88rem;color:var(--muted);white-space:nowrap}
+.exq-ctx{font-size:.95rem}
+.exq-stem{font-weight:700}
+.exopts{display:flex;flex-direction:column;gap:6px}
+.exopt{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--sheet);cursor:pointer}
+.exopt:hover{border-color:var(--accent)}
+.exopt:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.exL{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:700 .95rem var(--display);background:var(--accent-soft);color:var(--accent)}
+.exopts.locked .exopt{cursor:default}
+.exopts.locked .exopt:hover{border-color:var(--line)}
+.exopt.right,.exopts.locked .exopt.right:hover{border-color:var(--good);background:#e7f4ec}
+.exopt.right .exL{background:var(--good);color:#fff}
+.exopt.wrongc,.exopts.locked .exopt.wrongc:hover{border-color:var(--bad);background:#fbeceb}
+.exopt.wrongc .exL{background:var(--bad);color:#fff}
+.excalc{display:flex;flex-direction:column;gap:8px}
+.exline{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.exin{display:inline-flex;gap:6px;align-items:center}
+.exu{font-size:.92rem;color:var(--muted)}
+.exq input[type=number].right{border-color:var(--good);box-shadow:0 0 0 2px var(--good)}
+.exq input[type=number].wrongc{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad)}
+.exq textarea{font:inherit;font-size:.95rem;width:100%;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--sheet);color:var(--ink);resize:vertical}
+.exq textarea:focus-visible,.exq input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.exms{border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;background:var(--accent-soft);display:flex;flex-direction:column;gap:6px}
+.exms-h{font:600 .9rem var(--display);color:var(--accent)}
+.exms label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:.95rem}
+.exms input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin-top:2px}
+.exfb{border-left:4px solid var(--muted);border-radius:6px;padding:8px 12px;font-size:.93rem;background:#f4f6f9}
+.exfb.good{border-color:var(--good);background:#e7f4ec}
+.exfb.bad{border-color:var(--bad);background:#fbeceb}
+.exfb.part{border-color:#d9a441;background:#fff5e2}
+.exwork{margin-top:6px;line-height:1.6}
+ol.method{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:.92rem;counter-reset:m}
+ol.method li{display:flex;gap:8px;align-items:flex-start;color:var(--muted);counter-increment:m}
+ol.method li::before{content:counter(m);flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:var(--sheet);font:700 .75rem/18px var(--display);text-align:center;color:var(--muted)}
+ol.method li.done{color:var(--ink)}
+ol.method li.done::before{content:"\2713";background:var(--good);border-color:var(--good);color:#fff}
+td.ok{box-shadow:inset 0 0 0 3px var(--good)}
+td.wrong{box-shadow:inset 0 0 0 3px var(--bad)}
+td input{width:62px;font:inherit;font-size:.9rem;padding:3px 4px;border:1px solid var(--line);border-radius:6px;text-align:center;background:#fff;color:var(--ink)}
+select.ok{border-color:var(--good)}
+select.wrong{border-color:var(--bad)}
+footer.toolbar{padding:4px 2px}
+#book td.new{background:#fff6cc}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+canvas{width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:pan-y}
+@media (max-width:640px){.benchgrid,.two{grid-template-columns:1fr}.shelf{flex-direction:row;flex-wrap:wrap;justify-content:center}.balance{flex:1;min-width:150px}}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tab{flex:1 1 220px;min-height:52px;font:700 1.05rem var(--display);padding:12px 22px;border-radius:999px;border:2px solid var(--accent);background:var(--sheet);color:var(--accent);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:#fff}
+.tab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.panel[hidden]{display:none}
+.ex-intro{display:flex;flex-direction:column;gap:8px}
+.ex-bar{position:sticky;top:0;z-index:5;background:var(--accent);color:#fff;font:600 1rem var(--display);padding:10px 16px;border-radius:10px;box-shadow:0 2px 8px rgba(28,39,54,.18)}
+.ex-card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:16px clamp(14px,3vw,22px);display:flex;flex-direction:column;gap:10px;min-width:0}
+.ex-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ex-ref{font:700 .85rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px}
+.ex-marks{font-size:.88rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.ex-ctx{font-size:.95rem;max-width:72ch}
+.ex-tbl{width:auto;min-width:100%}
+.ex-tbl th{white-space:nowrap}
+.ex-stem{font-weight:700;max-width:72ch}
+.ex-opts{display:grid;gap:8px}
+.ex-opt{position:relative;display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;background:var(--sheet)}
+.ex-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.ex-opt:hover{border-color:var(--accent)}
+.ex-opt:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.ex-let{flex:none;width:28px;height:28px;border-radius:7px;border:2px solid var(--accent);color:var(--accent);font:700 .9rem/24px var(--display);text-align:center}
+.locked .ex-opt{cursor:default}
+.locked .ex-opt:hover{border-color:var(--line)}
+.ex-opt.right{border-color:var(--good);background:#ecf6f0}
+.ex-opt.right .ex-let{background:var(--good);border-color:var(--good);color:#fff}
+.ex-opt.wrongpick{border-color:var(--bad);background:#fdf0ef}
+.ex-opt.wrongpick .ex-let{background:var(--bad);border-color:var(--bad);color:#fff}
+.ex-fb{padding:8px 12px;border-radius:10px;border-left:4px solid var(--accent);background:var(--accent-soft);font-size:.95rem}
+.ex-fb.ok{border-left-color:var(--good);background:#ecf6f0}
+.ex-fb.no{border-left-color:var(--bad);background:#fdf0ef}
+.ex-calc{display:flex;flex-direction:column;gap:8px}
+.ex-in{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.ex-in input{width:120px;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.ex-in input.ok{border-color:var(--good)}
+.ex-in input.wrong{border-color:var(--bad)}
+.ex-unit{font-weight:700}
+.ex-work{background:var(--paper);border-radius:10px;padding:10px 14px;font-size:.95rem}
+.ex-work ol{margin:6px 0;padding-left:1.3em}
+.ex-ta{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);resize:vertical}
+.ex-ta:focus{outline:none;border-color:var(--accent)}
+.ex-ms{background:var(--accent-soft);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.ex-mshead{font:600 .9rem var(--display);color:var(--accent)}
+.ex-pt{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;cursor:pointer}
+.ex-pt input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--accent)}
+.ex-max{font-size:.88rem;color:var(--muted)}
+:root{--tint:#FDE9E3;--subj:#B2482E}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted)}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+canvas.graph{width:100%;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.ctrlrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ctrlrow .lab{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:4px}
+.chip{font:600 .9rem var(--display);padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}.chip.on{border-color:var(--accent);background:var(--accent-soft)}.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lcd{background:#1c2736;color:#9ff0b5;font:700 1.25rem ui-monospace,Menlo,monospace;border-radius:10px;padding:6px 12px;text-align:center;min-width:110px}.lcd small{display:block;font:700 .62rem var(--display);letter-spacing:.06em;color:#b8c7cc;text-transform:uppercase}
+.meters{display:flex;flex-wrap:wrap;gap:8px}
+input[type=range]{accent-color:var(--accent)}
+table.mini{min-width:0;font-size:.82rem}table.mini th,table.mini td{padding:4px 8px}#res input{min-width:0}td input::-webkit-inner-spin-button,td input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}td input{-moz-appearance:textfield;appearance:textfield}#res input,#resA input,#resB input,#resWrap input{min-width:56px}</style></head><body><a href="Start%20here%20-%20IGCSE%20chemistry%20labs.html" style="position:sticky;top:0;z-index:9999;display:block;padding:8px 16px;background:#1F5E66;color:#fff;font:700 15px Nunito,Arial,sans-serif;border-bottom:4px solid #B2482E;text-decoration:none">← chemistry <span style="color:#F9C4B6">that counts</span> · International GCSE Double Award chemistry labs</a><div class="wrap"><header><h1>Tests for positive ions</h1><div class="ref">International GCSE Double Award · spec 6.16–6.18</div><p class="lede"><b>Aim:</b> to identify metal ions using flame tests and sodium hydroxide solution, and ammonium ions by warming with sodium hydroxide and testing the gas.</p>
+<details class="safety"><summary>Safety</summary><ul><li>Wear eye protection throughout.</li><li>Sodium hydroxide solution is an irritant/corrosive: wash splashes off at once.</li><li>The flame test wire gets hot. Concentrated hydrochloric acid for cleaning wires is used by the teacher only.</li><li>Do not smell the ammonia directly.</li></ul></details></header>
+<div class="tabs" id="tabRow" role="tablist" aria-label="Sections"><button type="button" class="tab" role="tab" id="tabLab" aria-selected="true" aria-controls="panelLab">1 · The practical</button><button type="button" class="tab" role="tab" id="tabExam" aria-selected="false" aria-controls="panelExam" tabindex="-1">2 · Exam practice</button></div>
+<div class="panel" id="panelLab" role="tabpanel" aria-labelledby="tabLab">
+<section class="sheet" aria-labelledby="h1p">
+<h2 id="h1p"><span class="step">Part 1</span>Do the experiment</h2>
+<p>Each tube holds a compound. Do a flame test, add sodium hydroxide solution, and for ammonium compounds warm the mixture and test the gas. Use the results to identify the metal or ammonium ion. Then identify three unknowns.</p>
+<div class="bench"><div class="bench-main">
+<div class="shelf-label">Shelf</div><div class="shelf" id="shelf"></div><p class="hint" id="hint"></p>
+<div class="scene" id="scene" tabindex="0" role="button" aria-label="Bench. Drop or tap equipment here."><svg viewBox="0 0 520 280" role="img" aria-label="Lab bench" id="sv"></svg></div>
+<div class="controls"><span class="lab" id="cur">&nbsp;</span></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+</div>
+<div class="side"><div class="method"><h3>Method</h3><ol id="method"></ol></div>
+<div class="readings" aria-live="polite"><h3>Your observations</h3><div class="tbl-wrap"><table class="mini" id="book"></table></div><p class="note">Copy these into Part 2.</p></div></div></div>
+</section><section class="sheet" aria-labelledby="h2p" id="part2">
+<h2 id="h2p"><span class="step">Part 2</span>Record your results</h2>
+<p>Choose the result that identifies each ion.</p>
+<div class="tbl-wrap"><table id="res"></table></div>
+<div class="toolbar"><button class="btn" type="button" id="chkR">Check my results</button><span class="score" id="rScore" aria-live="polite"></span></div>
+<h3>The unknowns</h3><p class="note">Unknowns P, Q and R appear on the shelf once you have tested all eight compounds.</p>
+<div class="tbl-wrap"><table id="unk"></table></div>
+<div class="toolbar"><button class="btn" type="button" id="chkU">Check</button><span class="score" id="uScore" aria-live="polite"></span></div>
+</section><section class="sheet" aria-labelledby="h3p" id="part3">
+<h2 id="h3p"><span class="step">Part 3</span>What does it tell us?</h2>
+<ol class="qs">
+<li>Why is the wire dipped in hydrochloric acid and held in the flame before each test?<div class="mc" data-a="a"><label><input type="radio" name="q1" value="a">To clean it, so no colour from an earlier sample is left</label><label><input type="radio" name="q1" value="b">To make the flame hotter</label><label><input type="radio" name="q1" value="c">To make the sample dissolve</label></div></li>
+<li>Copper(II), iron(II) and iron(III) hydroxides are precipitates because they are<div class="mc" data-a="b"><label><input type="radio" name="q2" value="a">gases</label><label><input type="radio" name="q2" value="b">insoluble in water</label><label><input type="radio" name="q2" value="c">acids</label></div></li>
+<li>Why can sodium hydroxide not be used to tell sodium and potassium ions apart?<div class="mc" data-a="c"><label><input type="radio" name="q3" value="a">They both give blue precipitates</label><label><input type="radio" name="q3" value="b">Sodium hydroxide reacts with the flame</label><label><input type="radio" name="q3" value="c">Neither forms a precipitate, so you need a flame test</label></div></li>
+<li>The ionic equation for the blue precipitate is Cu²⁺ + 2OH⁻ → <select data-a="Cu(OH)₂"><option value="">choose…</option><option>Cu(OH)₂</option><option>CuO</option><option>CuOH</option></select></li>
+<li>A green precipitate shows <select data-a="iron(II) ions"><option value="">choose…</option><option>copper(II) ions</option><option>iron(II) ions</option><option>iron(III) ions</option></select></li>
+<li>To test for NH₄⁺, warm with sodium hydroxide and test the gas with <select data-a="damp red litmus paper"><option value="">choose…</option><option>damp red litmus paper</option><option>limewater</option><option>a glowing splint</option></select></li>
+</ol>
+<div class="toolbar"><button class="btn" type="button" id="chkQ">Check my answers</button><span class="score" id="qScore" aria-live="polite"></span></div>
+</section>
+<footer class="toolbar"><button class="btn ghost" type="button" id="again">Start again</button></footer>
+</div><div class="panel" id="panelExam" role="tabpanel" aria-labelledby="tabExam" hidden>
+<section class="ex-intro"><h2>Exam practice</h2><p>Exam-style questions on this practical. Multiple-choice and calculation questions are marked for you. For written answers, write your answer first, then press Show mark scheme and tick each point you made.</p></section>
+<div class="ex-bar" id="exBar" aria-live="polite"></div><div id="exList"></div>
+<div class="toolbar"><button type="button" class="btn ghost" id="exReset">Reset exam practice</button></div></div></div>
+<p style="max-width:960px;margin:18px auto 0;padding:0 16px;color:#5A6A72;font:700 .8rem Nunito,Arial,sans-serif">chemistry that counts · International GCSE Science (Double Award) virtual lab · Original resource, not endorsed by Pearson. Simulated results: real experiments vary.</p><script>(function(){"use strict";
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+let timers=[];
+function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t;}
+function every(fn,ms){const t=setInterval(fn,ms);timers.push(t);return t;}
+function stopTimers(){timers.forEach(t=>{clearTimeout(t);clearInterval(t);});timers=[];}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const rd=(x,d)=>{const p=Math.pow(10,d);return Math.round(x*p)/p;};
+function say(html,kind){const m=$('msg');m.innerHTML=html;m.className='msg'+(kind?' '+kind:'');}
+function show(id,on){const e=$(id);if(e)e.classList.toggle('hide',!on);}
+function restart(el,cls){el.classList.remove(cls);void el.getBoundingClientRect();el.classList.add(cls);}
+function liq(id,level,fill){const e=$(id);if(!e)return;e.style.transform='scaleY('+level+')';if(fill)e.style.fill=fill;}
+/* Method checklist: done is a set of step indexes */
+function Method(el,steps){
+el.innerHTML=steps.map(s=>'<li><span>'+s+'</span></li>').join('');
+const done=new Set();
+function paint(){let now=-1;[...el.children].forEach((li,i)=>{const d=done.has(i);if(!d&&now<0)now=i;li.className=d?'done':(i===now?'now':'');});}
+paint();
+return {tick(i){done.add(i);paint();},has:i=>done.has(i),clear(){done.clear();paint();},
+next(){for(let i=0;i<steps.length;i++)if(!done.has(i))return i;return steps.length;}};
+}
+/* Shelf: drag an item to the scene, or tap item then tap scene */
+function Shelf(shelfEl,scene,hintEl,onUse){
+const H='Drag an item onto the bench picture, or tap it and then tap the picture.';
+let sel=null,drag=null,items=[];
+function set(list){
+items=list;sel=null;scene.classList.remove('armed');
+shelfEl.innerHTML=list.map(it=>'<button type="button" class="item" data-id="'+it.id+'" aria-label="'+(it.aria||it.name.replace(/<[^>]+>/g,''))+'">'+it.svg+'<span class="nm">'+it.name+'</span></button>').join('');
+if(hintEl)hintEl.textContent=H;
+}
+function clear(){sel=null;shelfEl.querySelectorAll('.item').forEach(b=>b.classList.remove('selected'));scene.classList.remove('armed');if(hintEl)hintEl.textContent=H;}
+function choose(id){
+if(sel===id){clear();return;}
+clear();sel=id;const b=shelfEl.querySelector('[data-id="'+id+'"]');if(b)b.classList.add('selected');
+scene.classList.add('armed');if(hintEl)hintEl.textContent='Now tap the bench picture to use it.';
+}
+function use(id){clear();onUse(id);}
+shelfEl.addEventListener('pointerdown',e=>{
+const b=e.target.closest('.item');if(!b||e.button>0)return;
+drag={id:b.dataset.id,x:e.clientX,y:e.clientY,moved:false,ghost:null,over:false,el:b};
+try{b.setPointerCapture(e.pointerId);}catch(_){}
+});
+shelfEl.addEventListener('pointermove',e=>{
+if(!drag)return;
+if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){
+drag.moved=true;const g=document.createElement('div');
+g.style.cssText='position:fixed;left:0;top:0;pointer-events:none;z-index:50;width:56px;height:70px;opacity:.9';
+g.innerHTML=drag.el.querySelector('svg').outerHTML;g.firstChild.style.cssText='width:56px;height:70px';
+g.className='dragghost';drag.ghost=g;document.body.appendChild(g);
+}
+if(drag.moved){
+drag.ghost.style.transform='translate('+(e.clientX-28)+'px,'+(e.clientY-35)+'px)';
+const u=document.elementFromPoint(e.clientX,e.clientY);
+const ov=!!(u&&u.closest&&u.closest('.scene')===scene);
+scene.classList.toggle('over',ov);drag.over=ov;
+}
+});
+function end(cancel){
+if(!drag)return;const d=drag;drag=null;
+if(d.ghost)d.ghost.remove();scene.classList.remove('over');
+if(cancel)return;
+if(d.moved){if(d.over)use(d.id);}else choose(d.id);
+}
+shelfEl.addEventListener('pointerup',()=>end(false));
+shelfEl.addEventListener('pointercancel',()=>end(true));
+shelfEl.addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('.item');if(b)choose(b.dataset.id);}});
+scene.addEventListener('click',()=>{if(sel)use(sel);});
+scene.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&sel){e.preventDefault();use(sel);}});
+return {set,clear,markUsed(id,on){const b=shelfEl.querySelector('[data-id="'+id+'"]');if(b)b.classList.toggle('used',on!==false);}};
+}
+/* Checking helpers */
+function mark(el,ok){el.classList.toggle('ok',ok);el.classList.toggle('wrong',!ok);}
+function unmark(root){root.querySelectorAll('.ok,.wrong').forEach(e=>e.classList.remove('ok','wrong'));}
+function score(el,r,t,tip){el.textContent=r+' / '+t+' correct'+(r===t?'. Excellent!':'. '+(tip||'Red ones need another look.'));el.className='score '+(r===t?'good':'bad');}
+function num(id){const v=parseFloat(String($(id).value).replace(',','.'));return isNaN(v)?null:v;}
+function near(v,t,tol){return v!==null&&t!==null&&t!==undefined&&Math.abs(v-t)<=tol;}
+function checkQuestions(root,out){
+let r=0,t=0;
+root.querySelectorAll('select[data-a]').forEach(s=>{t++;const ok=s.value===s.dataset.a;mark(s,ok);if(ok)r++;});
+root.querySelectorAll('.mc[data-a]').forEach(g=>{t++;const c=g.querySelector('input:checked');const ok=!!c&&c.value===g.dataset.a;mark(g,ok);if(ok)r++;});
+score(out,r,t);
+}
+function resetInputs(root){
+root.querySelectorAll('select').forEach(s=>s.value='');
+root.querySelectorAll('input[type=number]').forEach(i=>i.value='');
+root.querySelectorAll('input[type=radio]').forEach(i=>i.checked=false);
+unmark(root);
+}
+function wireUnmark(root){root.addEventListener('change',e=>{const t=e.target.closest('.mc')||e.target;t.classList.remove('ok','wrong');});root.addEventListener('input',e=>e.target.classList.remove('ok','wrong'));}
+/* Simple shelf icons */
+const ICON={
+bottle:(c,label)=>'<svg viewBox="0 0 46 58" aria-hidden="true"><rect x="17" y="2" width="12" height="9" rx="2" fill="#3a3f4a"/><path d="M9 18 Q9 12 15 12 L31 12 Q37 12 37 18 L37 52 Q37 56 33 56 L13 56 Q9 56 9 52 Z" fill="'+c+'" stroke="#7d8fa3" stroke-width="2"/><rect x="12" y="30" width="22" height="13" rx="2" fill="#fff" opacity=".92"/>'+(label?'<text x="23" y="40" font-size="8" font-weight="700" text-anchor="middle" fill="#1c2736" font-family="sans-serif">'+label+'</text>':'')+'</svg>',
+jar:(c)=>'<svg viewBox="0 0 46 58" aria-hidden="true"><rect x="11" y="8" width="24" height="8" rx="2" fill="#3a3f4a"/><rect x="9" y="16" width="28" height="38" rx="5" fill="#eef2f6" stroke="#7d8fa3" stroke-width="2"/><path d="M12 54 L12 36 Q23 30 34 36 L34 54 Z" fill="'+c+'"/></svg>',
+cyl:(c)=>'<svg viewBox="0 0 46 58" aria-hidden="true"><path d="M17 4 L17 52 L12 56 L34 56 L29 52 L29 4" fill="none" stroke="#7d8fa3" stroke-width="2"/><rect x="18" y="22" width="10" height="30" fill="'+c+'"/><path d="M29 14h-4M29 22h-4M29 30h-4M29 38h-4M29 46h-4" stroke="#7d8fa3" stroke-width="1.4"/></svg>',
+bunsen:'<svg viewBox="0 0 46 58" aria-hidden="true"><path d="M23 6 Q17 16 23 22 Q29 16 23 6Z" fill="#5b8def"/><rect x="19" y="22" width="8" height="26" fill="#8a94a3"/><rect x="10" y="48" width="26" height="7" rx="2" fill="#4b5563"/></svg>',
+funnel:'<svg viewBox="0 0 46 58" aria-hidden="true"><path d="M5 10 L41 10 L26 32 L26 52 L20 52 L20 32 Z" fill="none" stroke="#7d8fa3" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 12 L37 12 L23 30 Z" fill="#fff" stroke="#c9d1da"/></svg>',
+basin:'<svg viewBox="0 0 46 58" aria-hidden="true"><path d="M4 26 Q23 50 42 26" fill="#f4f1ea" stroke="#9aa3ad" stroke-width="2.4"/><path d="M40 26 L44 23" stroke="#9aa3ad" stroke-width="2.4"/></svg>',
+paper:'<svg viewBox="0 0 46 58" aria-hidden="true"><circle cx="23" cy="30" r="19" fill="#fff" stroke="#c9d1da" stroke-width="2"/><circle cx="23" cy="30" r="12" fill="none" stroke="#e3e8ee"/></svg>',
+balance:'<svg viewBox="0 0 46 58" aria-hidden="true"><rect x="4" y="30" width="38" height="20" rx="3" fill="#dfe5ec" stroke="#7d8fa3" stroke-width="2"/><rect x="10" y="36" width="26" height="9" rx="1" fill="#1c2736"/><text x="23" y="43.5" font-size="7" fill="#9ff0b5" text-anchor="middle" font-family="monospace">0.00</text><rect x="9" y="24" width="28" height="5" rx="1" fill="#8a94a3"/></svg>',
+spatula:(c)=>'<svg viewBox="0 0 46 58" aria-hidden="true"><path d="M6 50 L34 14" stroke="#8a94a3" stroke-width="4" stroke-linecap="round"/><ellipse cx="36" cy="12" rx="7" ry="4" transform="rotate(-50 36 12)" fill="'+c+'"/></svg>'
+};
+/* ===== extra helpers (science that counts v2) ===== */
+function fmtT(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
+/* Stopwatch running at SPEED x real time; onTick(simSeconds) */
+function Clock(el,speed){let t=0,iv=null,t0=0;
+ return {start(onTick){if(iv)return;t0=performance.now()-t*1000/speed;iv=setInterval(()=>{t=(performance.now()-t0)*speed/1000;if(el)el.textContent=fmtT(t);if(onTick)onTick(t);},80);timers.push(iv);},
+  stop(){clearInterval(iv);iv=null;},reset(){clearInterval(iv);iv=null;t=0;if(el)el.textContent=fmtT(0);},get t(){return t;},running(){return !!iv;}};}
+/* Generic graph. series:[{name,col,dash,pts:[[x,y],...]}]  o:{xl,yl,xmin,xmax,ymin,ymax,line:'join'|'fit'|'origin'|'none',bars,cats} */
+const PCOL=['#1F5E66','#B2482E','#2D5BB8','#2E7546','#8a6a1a','#7a3e8a','#5A6A72'],PDASH=[[],[7,4],[2,3],[10,3,2,3],[4,4],[1,4],[12,4]];
+function Plot(cv,series,o){const w=cv.clientWidth||640,H=o.h||330,dpr=window.devicePixelRatio||1;cv.width=w*dpr;cv.height=H*dpr;cv.style.height=H+'px';
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,H);c.font='12px Nunito,system-ui,sans-serif';
+ const all=series.flatMap(s=>s.pts);const L=58,R=16,T=16,B=48,pw=w-L-R,ph=H-T-B;
+ const nice=(a,b)=>{if(a===b){b=a+1;}const span=b-a,st=Math.pow(10,Math.floor(Math.log10(span/5)));const m=[1,2,2.5,5,10].find(m=>span/(st*m)<=8)*st;return [Math.floor(a/m+1e-9)*m,Math.ceil(b/m-1e-9)*m,m];};
+ if(o.bars){const vals=series[0].pts.map(p=>p[1]).filter(v=>v!=null);const [y0,y1,ys]=nice(Math.min(0,...vals,o.ymin!=null?o.ymin:0),o.ymax!=null?o.ymax:Math.max(1,...vals)*1.1);
+  const Y=v=>T+ph-(v-y0)/(y1-y0)*ph;c.strokeStyle='#e3e8ee';c.fillStyle='#5a6878';for(let v=y0;v<=y1+1e-9;v+=ys){c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+pw,Y(v));c.stroke();c.textAlign='right';c.fillText(Math.abs(v)<1e-9?0:+v.toPrecision(6),L-6,Y(v)+4);}
+  const n=o.cats.length,bw=pw/n;o.cats.forEach((cat,i)=>{const p=series[0].pts[i];if(p&&p[1]!=null){c.fillStyle=PCOL[0];c.fillRect(L+i*bw+bw*.2,Y(p[1]),bw*.6,Y(y0)-Y(p[1]));}c.fillStyle='#1c2736';c.textAlign='center';c.fillText(cat,L+i*bw+bw/2,T+ph+16);});
+  c.strokeStyle='#1c2736';c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,T+ph);c.lineTo(L+pw,T+ph);c.stroke();
+  c.save();c.translate(14,T+ph/2);c.rotate(-Math.PI/2);c.textAlign='center';c.fillText(o.yl,0,0);c.restore();return;}
+ const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+ const [x0,x1,xst]=nice(o.xmin!=null?o.xmin:Math.min(0,...(xs.length?xs:[0])),o.xmax!=null?o.xmax:Math.max(...(xs.length?xs:[1])));
+ const [y0,y1,yst]=nice(o.ymin!=null?o.ymin:Math.min(0,...(ys.length?ys:[0])),o.ymax!=null?o.ymax:Math.max(...(ys.length?ys:[1]))*1.05);
+ const X=v=>L+(v-x0)/(x1-x0)*pw,Y=v=>T+ph-(v-y0)/(y1-y0)*ph;
+ c.strokeStyle='#e3e8ee';c.lineWidth=1;c.fillStyle='#5a6878';
+ for(let v=y0;v<=y1+1e-9;v+=yst){c.beginPath();c.moveTo(L,Y(v));c.lineTo(L+pw,Y(v));c.stroke();c.textAlign='right';c.fillText(Math.abs(v)<1e-9?0:+v.toPrecision(6),L-6,Y(v)+4);}
+ for(let v=x0;v<=x1+1e-9;v+=xst){c.beginPath();c.moveTo(X(v),T);c.lineTo(X(v),T+ph);c.stroke();c.textAlign='center';c.fillText(Math.abs(v)<1e-9?0:+v.toPrecision(6),X(v),T+ph+16);}
+ c.strokeStyle='#1c2736';c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,T+ph);c.lineTo(L+pw,T+ph);c.stroke();
+ if(y0<0){c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+pw,Y(0));c.stroke();}if(x0<0){c.beginPath();c.moveTo(X(0),T);c.lineTo(X(0),T+ph);c.stroke();}
+ c.fillStyle='#1c2736';c.textAlign='center';c.fillText(o.xl,L+pw/2,H-10);c.save();c.translate(14,T+ph/2);c.rotate(-Math.PI/2);c.fillText(o.yl,0,0);c.restore();
+ series.forEach((s,i)=>{const col=s.col||PCOL[i%7];c.strokeStyle=col;c.fillStyle=col;const sp=s.pts.filter(p=>p[1]!=null&&p[0]!=null).sort((a,b)=>a[0]-b[0]);
+  sp.forEach(p=>{c.beginPath();c.arc(X(p[0]),Y(p[1]),3.6,0,7);c.fill();});c.lineWidth=2.3;c.setLineDash(s.dash||PDASH[i%7]);
+  const ln=s.line||o.line;if(ln==='join'&&sp.length>1){c.beginPath();sp.forEach((p,k)=>k?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.stroke();}
+  if((ln==='fit'||ln==='origin')&&sp.length>1){const n=sp.length,sx=sp.reduce((a,p)=>a+p[0],0),sy=sp.reduce((a,p)=>a+p[1],0),sxx=sp.reduce((a,p)=>a+p[0]*p[0],0),sxy=sp.reduce((a,p)=>a+p[0]*p[1],0);
+   let m,b;if(ln==='origin'){m=sxy/sxx;b=0;}else{m=(n*sxy-sx*sy)/(n*sxx-sx*sx);b=(sy-m*sx)/n;}const a0=ln==='origin'?0:sp[0][0],a1=sp[n-1][0];c.beginPath();c.moveTo(X(a0),Y(m*a0+b));c.lineTo(X(a1),Y(m*a1+b));c.stroke();s.fit=[m,b];}
+  c.setLineDash([]);});
+ if(series.length>1&&o.legendEl)o.legendEl.innerHTML=series.map((s,i)=>`<span><i style="background:${s.col||PCOL[i%7]}"></i>${s.name}</span>`).join('');}
+/* question builders */
+const QB={sel:(a,opts)=>`<select data-a="${a}"><option value="">choose…</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select>`,
+ mc:(name,opts,ai)=>`<div class="mc" data-a="${'abcdefg'[ai]}">${opts.map((o,k)=>`<label><input type="radio" name="${name}" value="${'abcdefg'[k]}">${o}</label>`).join('')}</div>`};
+/* readings-table helper: rows of numeric inputs; returns getter */
+function numIn(id,w){return `<input type="number" step="any" inputmode="decimal" id="${id}"${w?` style="width:${w}px"`:''}>`;}
+function val(id){const e=$(id);if(!e)return null;const v=parseFloat(String(e.value).replace(',','.'));return isNaN(v)?null:v;}
+function markNear(id,want,tol){const e=$(id);const v=val(id);const ok=want!=null&&v!=null&&Math.abs(v-want)<=tol;mark(e,ok);return ok;}
+
+
+
+const C={Li:{n:'lithium chloride',ion:'Li⁺',sol:'#f4f7f9'},Na:{n:'sodium chloride',ion:'Na⁺',sol:'#f4f7f9'},K:{n:'potassium chloride',ion:'K⁺',sol:'#f4f7f9'},Ca:{n:'calcium chloride',ion:'Ca²⁺',sol:'#f4f7f9'},
+ Cu:{n:'copper(II) sulfate',ion:'Cu²⁺',sol:'#7fb8e6'},Fe2:{n:'iron(II) sulfate',ion:'Fe²⁺',sol:'#d6e8c8'},Fe3:{n:'iron(III) chloride',ion:'Fe³⁺',sol:'#e8b36a'},NH4:{n:'ammonium chloride',ion:'NH₄⁺',sol:'#f4f7f9'}};
+const FL={Li:['red','#e0243a'],Na:['yellow','#ffc61a'],K:['lilac','#c39be8'],Ca:['orange-red','#f26a2a'],Cu:['blue-green','#21b5a0'],Fe2:['no clear colour','#7aa7ff'],Fe3:['no clear colour','#7aa7ff'],NH4:['no clear colour','#7aa7ff']};
+const PP={Li:['no precipitate',null],Na:['no precipitate',null],K:['no precipitate',null],Ca:['white precipitate','#f2f2f2'],Cu:['blue precipitate','#2f7fd6'],Fe2:['green precipitate','#5e8f4a'],Fe3:['orange-brown precipitate','#b5612a'],NH4:['no precipitate',null]};
+const AM=k=>k==='NH4'?'turns blue: ammonia given off':'no change';
+const CK=Object.keys(C),TESTS={flame:'flame test',naoh:'add NaOH(aq)',warm:'warm + damp red litmus'},TK=Object.keys(TESTS);
+const POS={Li:'flame',Na:'flame',K:'flame',Ca:'flame',Cu:'naoh',Fe2:'naoh',Fe3:'naoh',NH4:'warm'};
+const RES={Li:'red flame',Na:'yellow flame',K:'lilac flame',Ca:'orange-red flame',Cu:'blue precipitate',Fe2:'green precipitate',Fe3:'orange-brown precipitate',NH4:'damp red litmus turns blue'};
+const STEPS=['Put a <b>compound</b> on the bench.','Do a <b>flame test</b> and add <b>sodium hydroxide</b>.','For a compound with no precipitate and no flame colour, <b>warm</b> it with NaOH and test the gas.','Repeat for all eight compounds.','Identify the unknowns <b>P</b>, <b>Q</b> and <b>R</b>.'];
+const ic=p=>'<svg viewBox="0 0 46 58" aria-hidden="true">'+p+'</svg>';
+const tube=c=>ic('<path d="M17 4 V46 A6 6 0 0 0 29 46 V4" fill="#fff" stroke="#7d8fa3" stroke-width="2"/><path d="M18 30 V46 A5 5 0 0 0 28 46 V30 Z" fill="'+c+'"/>');
+const SITEMS=CK.map(k=>({id:k,name:C[k].n.replace(' chloride',' Cl').replace(' sulfate',' SO₄'),aria:C[k].n,svg:tube(C[k].sol)}));
+const TITEMS=[{id:'flame',name:'wire + Bunsen',svg:ICON.bunsen},{id:'naoh',name:'NaOH(aq) dropper',svg:ICON.bottle('#eef6fb','NaOH')},{id:'warm',name:'warm + red litmus',svg:ic('<rect x="16" y="6" width="14" height="40" rx="2" fill="#e4442f"/>')}];
+let st,M,sh,UNK;
+function init(){stopTimers();const g=CK.slice().sort(()=>Math.random()-.5);UNK={P:g[0],Q:g[1],R:g[2]};
+ st={k:null,key:null,obs:{},uobs:{P:{},Q:{},R:{}},anim:null,unkOn:false};M=Method($('method'),STEPS);sh.set(SITEMS.concat(TITEMS));draw();bk();$('cur').innerHTML='&nbsp;';
+ say('Start with step 1: drag a <b>compound</b> (for example lithium chloride) onto the bench.');}
+function draw(){let s='<rect x="0" y="262" width="520" height="18" fill="#d5dde6"/>';const k=st.k,a=st.anim;
+ if(k){const lab=['P','Q','R'].includes(st.key)?'unknown '+st.key:C[k].n;s+='<text class="lbl" x="14" y="275" style="text-anchor:start;font-size:12px;fill:#1c2736">'+lab+'</text>';
+  s+='<rect x="60" y="120" width="120" height="12" rx="3" fill="#8a94a3"/><path d="M100 70 V230 A20 20 0 0 0 140 230 V70" fill="#fff" stroke="#7d8fa3" stroke-width="3"/>';
+  let col=C[k].sol;s+='<path d="M103 170 V230 A17 17 0 0 0 137 230 V170 Z" fill="'+col+'"/>';
+  if(a&&a.t==='naoh'){if(a.ppt){for(let i=0;i<a.n;i++)s+='<circle cx="'+(108+(i*11)%26)+'" cy="'+(178+(i*17)%60)+'" r="4" fill="'+a.ppt+'" opacity=".9"/>';if(a.settle)s+='<path d="M104 224 Q120 240 136 224 L136 232 A16 16 0 0 1 104 232Z" fill="'+a.ppt+'"/>';}
+   s+='<path d="M120 20 V60" stroke="#7d8fa3" stroke-width="6"/><circle cx="120" cy="'+(a.drop||64)+'" r="4" fill="#cfe3f2"/><text class="lbl" x="150" y="40" style="text-anchor:start">NaOH(aq)</text>';}
+  if(a&&a.t==='warm'){s+='<rect x="108" y="4" width="24" height="56" rx="3" fill="'+a.col+'" stroke="#9aa3ad"/><path d="M110 262 q10 -18 10 -26 q0 8 10 26Z" fill="#5b8def"/>'+(a.col!=='#e4442f'?'':'')+'<text class="lbl" x="150" y="36" style="text-anchor:start">damp red litmus</text>';}
+  if(a&&a.t==='flame'){s+='<rect x="330" y="200" width="22" height="58" fill="#8a94a3"/><rect x="310" y="252" width="62" height="10" rx="2" fill="#4b5563"/>';
+   s+='<path d="M341 200 q-26 -40 0 -120 q26 80 0 120Z" fill="'+(a.on?FL[k][1]:'#7aa7ff')+'" opacity="'+(a.on?.9:.55)+'"/><path d="M341 196 q-10 -24 0 -56 q10 32 0 56Z" fill="#3f6fd8" opacity=".55"/>';
+   s+='<path d="M240 70 L333 '+(a.on?150:110)+'" stroke="#9aa3ad" stroke-width="4"/><circle cx="335" cy="'+(a.on?151:111)+'" r="5" fill="#f4f7f9" stroke="#9aa3ad"/><rect x="226" y="62" width="20" height="10" rx="3" fill="#4b5563"/>';}}
+ $('sv').innerHTML=s;}
+function bk(){let h='<thead><tr><th></th><th>flame</th><th>NaOH</th><th>warm</th></tr></thead><tbody>';
+ CK.forEach(k=>{h+='<tr><th>'+C[k].ion+'</th>'+TK.map(t=>'<td>'+((st.obs[k]||{})[t]||'')+'</td>').join('')+'</tr>';});
+ if(st.unkOn)['P','Q','R'].forEach(u=>{h+='<tr><th>'+u+'</th>'+TK.map(t=>'<td>'+(st.uobs[u][t]||'')+'</td>').join('')+'</tr>';});$('book').innerHTML=h+'</tbody>';}
+function place(id){const isU=['P','Q','R'].includes(id);st.k=isU?UNK[id]:id;st.key=id;st.anim=null;M.tick(0);draw();
+ $('cur').innerHTML='On the bench: <b>'+(isU?'unknown '+id:C[id].n)+'</b>';say('Now drag a <b>test</b> onto it: wire + Bunsen, NaOH dropper, or warm + red litmus.');}
+function obsOf(k,t){return t==='flame'?FL[k][0]:t==='naoh'?PP[k][0]:AM(k);}
+function test(t){const k=st.k,o=obsOf(k,t);stopTimers();
+ if(t==='flame'){st.anim={t,on:false};draw();later(()=>{st.anim.on=true;draw();},700);}
+ if(t==='naoh'){st.anim={t,ppt:PP[k][1],n:0,drop:64};draw();let n=0;const iv=every(()=>{n++;st.anim.drop=64+((n*14)%100);if(st.anim.ppt)st.anim.n=Math.min(18,n*2);draw();if(n>9){clearInterval(iv);st.anim.drop=64;if(st.anim.ppt)st.anim.settle=true;draw();}},120);}
+ if(t==='warm'){st.anim={t,col:'#e4442f'};draw();if(k==='NH4')later(()=>{st.anim.col='#2f5fb5';draw();},1200);}
+ const isU=['P','Q','R'].includes(st.key);if(isU)st.uobs[st.key][t]=o;else(st.obs[k]=st.obs[k]||{})[t]=o;
+ later(()=>{bk();say(TESTS[t]+': <b>'+o+'</b>.',t===POS[k]?'ok':'');},1500);
+ if(CK.some(c=>st.obs[c]&&st.obs[c].flame&&st.obs[c].naoh))M.tick(1);if(st.obs.NH4&&st.obs.NH4.warm)M.tick(2);
+ const done=CK.every(c=>st.obs[c]&&st.obs[c].flame&&st.obs[c].naoh)&&st.obs.NH4&&st.obs.NH4.warm;
+ if(done&&!st.unkOn){M.tick(3);st.unkOn=true;later(()=>{sh.set(SITEMS.concat(TITEMS).concat(['P','Q','R'].map(u=>({id:u,name:'unknown '+u,svg:tube('#eef1f4')}))));bk();say('All eight compounds tested. Unknowns <b>P, Q and R</b> are on the shelf. Test them and identify the ions in Part 2.','ok');},1700);}
+ if(st.unkOn&&['P','Q','R'].every(u=>Object.keys(st.uobs[u]).length>=2))M.tick(4);}
+function onUse(id){if(!TESTS[id])return place(id);if(!st.k)return say('Put a compound on the bench first.','hint');test(id);}
+sh=Shelf($('shelf'),$('scene'),$('hint'),onUse);
+function sel(id,opts){return '<select id="'+id+'"><option value="">choose…</option>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select>';}
+const RL=Object.values(RES);
+function table(){let h='<thead><tr><th>Ion</th><th>Test</th><th>Positive result</th></tr></thead><tbody>';
+ CK.forEach(k=>h+='<tr><th>'+C[k].ion+'</th><td>'+sel('t'+k,TK.map(t=>TESTS[t]))+'</td><td>'+sel('r'+k,RL)+'</td></tr>');$('res').innerHTML=h+'</tbody>';
+ $('unk').innerHTML='<thead><tr><th>Unknown</th><th>It contains</th></tr></thead><tbody>'+['P','Q','R'].map(u=>'<tr><th>'+u+'</th><td>'+sel('u'+u,CK.map(k=>C[k].ion))+'</td></tr>').join('')+'</tbody>';}
+$('chkR').onclick=()=>{let r=0,t=0;CK.forEach(k=>{t+=2;const a=$('t'+k),b=$('r'+k);const ok1=a.value===TESTS[POS[k]];mark(a,ok1);if(ok1)r++;const ok2=b.value===RES[k];mark(b,ok2);if(ok2)r++;});score($('rScore'),r,t,'Look back at your observations.');};
+$('chkU').onclick=()=>{if(!st.unkOn){$('uScore').textContent='Test all eight compounds first, then P, Q and R.';$('uScore').className='score bad';return;}let r=0;['P','Q','R'].forEach(u=>{const e=$('u'+u),ok=e.value===C[UNK[u]].ion;mark(e,ok);if(ok)r++;});score($('uScore'),r,3,'Which test gave a clear positive result?');};
+wireUnmark($('part2'));wireUnmark($('part3'));$('chkQ').onclick=()=>checkQuestions($('part3'),$('qScore'));
+$('again').onclick=()=>{init();table();resetInputs($('part3'));['rScore','qScore','uScore'].forEach(i=>$(i).textContent='');window.scrollTo(0,0);};
+init();table();
+
+})();</script><script>window.EXAM_QS=[{"ref": "Q1", "marks": 1, "type": "mcq", "stem": "Which ion gives a lilac flame?", "opts": ["Li⁺", "Na⁺", "K⁺", "Ca²⁺"], "ans": 2, "why": "Potassium ions give a lilac flame."}, {"ref": "Q2", "marks": 1, "type": "mcq", "stem": "Sodium hydroxide solution is added to a solution and an orange-brown precipitate forms. Which ion is present?", "opts": ["Cu²⁺", "Fe²⁺", "Fe³⁺", "NH₄⁺"], "ans": 2, "why": "Iron(III) hydroxide is orange-brown."}, {"ref": "Q3", "marks": 4, "type": "written", "stem": "Describe how to carry out a flame test on a solid sample.", "points": ["clean a nichrome / platinum wire by dipping in (concentrated) hydrochloric acid and holding in the flame until no colour", "dip the wire in the acid and then into the solid sample", "hold it in the edge of a blue / roaring Bunsen flame", "observe the colour of the flame"]}, {"ref": "Q4", "marks": 3, "type": "written", "stem": "Describe a test to show that ammonium sulfate contains ammonium ions.", "points": ["add sodium hydroxide solution", "warm (gently)", "hold damp red litmus paper at the mouth of the tube", "it turns blue (ammonia given off)"]}, {"ref": "Q5", "marks": 2, "type": "written", "stem": "Write an ionic equation, with state symbols, for the formation of the precipitate when sodium hydroxide is added to iron(II) sulfate solution.", "points": ["Fe²⁺(aq) + 2OH⁻(aq) → Fe(OH)₂(s): correct formulae and balancing", "correct state symbols"]}];
+(function(){
+var $=function(id){return document.getElementById(id);};
+/* ---- tabs ---- */
+var tabs=[$('tabLab'),$('tabExam')], panels=[$('panelLab'),$('panelExam')], tabRow=$('tabRow');
+function show(i){
+tabs.forEach(function(t,j){var on=j===i; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; panels[j].hidden=!on;});
+var top=tabRow.getBoundingClientRect().top+window.scrollY-8;
+window.scrollTo(0,Math.max(0,Math.min(window.scrollY,top)));
+if(i===0) window.dispatchEvent(new Event('resize'));
+}
+tabs.forEach(function(t,i){
+t.addEventListener('click',function(){show(i);});
+t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault(); var n=(i+1)%2; tabs[n].focus(); show(n);}});
+});
+/* ---- exam practice ---- */
+var QS=window.EXAM_QS, S=[], host=$('exList');
+var L='ABCDEFGH';
+function upd(){
+var sc=0,T=0,N=0; QS.forEach(function(q,i){T+=q.marks; sc+=S[i].score; if(S[i].marked) N++;});
+$('exBar').textContent='Score: '+sc+' / '+T+' · '+N+' of '+QS.length+' questions marked';
+}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+function fb(box,ok,html){box.className='ex-fb '+(ok?'ok':'no'); box.innerHTML=html; box.hidden=false;}
+function render(){
+host.innerHTML=''; S=[];
+QS.forEach(function(q,i){
+var s={score:0,marked:false}; S.push(s);
+var c=el('article','ex-card'); c.setAttribute('aria-labelledby','exs'+i);
+var top=el('div','ex-top'); top.appendChild(el('span','ex-ref',q.ref)); top.appendChild(el('span','ex-marks','('+q.marks+' mark'+(q.marks>1?'s':'')+')')); c.appendChild(top);
+if(q.ctx) c.appendChild(el('div','ex-ctx',q.ctx));
+var stem=el('p','ex-stem',q.stem); stem.id='exs'+i; c.appendChild(stem);
+var box=el('div','ex-fb'); box.hidden=true; box.setAttribute('aria-live','polite');
+if(q.type==='mcq'){
+var g=el('div','ex-opts'); g.setAttribute('role','radiogroup'); g.setAttribute('aria-labelledby','exs'+i);
+var labs=[];
+q.opts.forEach(function(o,k){
+var lb=el('label','ex-opt'); var r=document.createElement('input'); r.type='radio'; r.name='exq'+i; r.value=k;
+lb.appendChild(r); lb.appendChild(el('span','ex-let',L[k])); lb.appendChild(el('span','',o)); g.appendChild(lb); labs.push(lb);
+r.addEventListener('change',function(){
+if(s.marked) return; s.marked=true; var ok=k===q.ans; s.score=ok?q.marks:0;
+g.querySelectorAll('input').forEach(function(x){x.disabled=true;}); g.classList.add('locked');
+labs[q.ans].classList.add('right'); if(!ok) lb.classList.add('wrongpick');
+fb(box,ok,(ok?'<b>Correct.</b> ':'<b>Not quite.</b> The answer is '+L[q.ans]+'. ')+q.why); upd();
+});
+});
+c.appendChild(g); c.appendChild(box);
+} else if(q.type==='calc'){
+var w=el('div','ex-calc'), ins=[];
+q.inputs.forEach(function(p){
+var row=el('label','ex-in'); row.appendChild(el('span','ex-inlab',p.lab));
+var inp=document.createElement('input'); inp.type='number'; inp.step='any'; inp.inputMode='decimal'; row.appendChild(inp);
+row.appendChild(el('span','ex-unit',p.unit)); w.appendChild(row); ins.push(inp);
+});
+var bt=el('button','btn','Check'); bt.type='button'; var bw=el('div','ex-act'); bw.appendChild(bt); w.appendChild(bw);
+var work=el('div','ex-work'); work.hidden=true;
+bt.addEventListener('click',function(){
+var vals=ins.map(function(x){return parseFloat(x.value);});
+if(vals.some(isNaN)){fb(box,false,'Enter '+(ins.length>1?'a number in each box':'a number')+' first.'); return;}
+var oks=vals.map(function(v,k){return Math.abs(v-q.inputs[k].ans)<=q.inputs[k].tol+1e-9;});
+var sc; if(oks[oks.length-1]) sc=q.marks; else {sc=0; oks.forEach(function(o,k){if(o&&k<oks.length-1) sc+=q.inputs[k].m;}); sc=Math.min(sc,q.marks-1);}
+s.score=sc; s.marked=true; ins.forEach(function(x,k){x.disabled=true; x.classList.add(oks[k]?'ok':'wrong');}); bt.disabled=true;
+fb(box,sc===q.marks,'<b>'+sc+' / '+q.marks+' marks.</b> '+(sc===q.marks?'Correct final answer.':'Compare your answer with the working below.'));
+work.innerHTML='<b>Working</b>'+q.work; work.hidden=false; upd();
+});
+c.appendChild(w); c.appendChild(box); c.appendChild(work);
+} else {
+var ta=document.createElement('textarea'); ta.className='ex-ta'; ta.placeholder='Write your answer here, then press Show mark scheme.'; ta.setAttribute('aria-labelledby','exs'+i); ta.rows=q.marks>3?7:4;
+var bt2=el('button','btn ghost','Show mark scheme'); bt2.type='button'; var bw2=el('div','ex-act'); bw2.appendChild(bt2);
+var ms=el('div','ex-ms'); ms.hidden=true;
+ms.appendChild(el('p','ex-mshead','Tick each point you made'));
+var cbs=[];
+q.points.forEach(function(p){var lb=el('label','ex-pt'); var cb=document.createElement('input'); cb.type='checkbox'; lb.appendChild(cb); lb.appendChild(el('span','',p)); ms.appendChild(lb); cbs.push(cb);
+cb.addEventListener('change',function(){var n=cbs.filter(function(x){return x.checked;}).length; s.score=Math.min(n,q.marks); upd();});});
+ms.appendChild(el('p','ex-max','Max '+q.marks+' mark'+(q.marks>1?'s':'')+(q.points.length>q.marks?' (any '+q.marks+' of the '+q.points.length+' points)':'')+(q.note?'. '+q.note+'.':'')));
+bt2.addEventListener('click',function(){ms.hidden=false; bt2.disabled=true; bt2.textContent='Mark scheme shown'; s.marked=true; upd();});
+c.appendChild(ta); c.appendChild(bw2); c.appendChild(ms);
+}
+host.appendChild(c);
+});
+upd();
+}
+render();
+$('exReset').addEventListener('click',function(){render(); var top=tabRow.getBoundingClientRect().top+window.scrollY-8; window.scrollTo(0,Math.max(0,top));});
+})();
+</script><script>(function(){function sweep(){var g=document.querySelectorAll('.dragghost');for(var i=0;i<g.length;i++)g[i].remove();}
+function soon(){setTimeout(sweep,0);}
+['pointerup','pointercancel','mouseup','touchend','touchcancel','dragend'].forEach(function(t){window.addEventListener(t,soon,true);});
+window.addEventListener('pointerdown',sweep,true);window.addEventListener('blur',sweep);document.addEventListener('visibilitychange',sweep);
+window.addEventListener('pointermove',function(e){if(e.buttons===0&&document.querySelector('.dragghost'))sweep();},true);})();
+</script></body></html>
