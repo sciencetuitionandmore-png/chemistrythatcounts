@@ -216,7 +216,93 @@ canvas.graph{width:100%;display:block;background:#fff;border:1px solid var(--lin
 .lcd{background:#1c2736;color:#9ff0b5;font:700 1.25rem ui-monospace,Menlo,monospace;border-radius:10px;padding:6px 12px;text-align:center;min-width:110px}.lcd small{display:block;font:700 .62rem var(--display);letter-spacing:.06em;color:#b8c7cc;text-transform:uppercase}
 .meters{display:flex;flex-wrap:wrap;gap:8px}
 input[type=range]{accent-color:var(--accent)}
-table.mini{min-width:0;font-size:.82rem}table.mini th,table.mini td{padding:4px 8px}#res input{min-width:0}td input::-webkit-inner-spin-button,td input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}td input{-moz-appearance:textfield;appearance:textfield}#res input,#resA input,#resB input,#resWrap input{min-width:56px}</style></head><body><a href="Start%20here%20-%20IGCSE%20chemistry%20labs.html" style="position:sticky;top:0;z-index:9999;display:block;padding:8px 16px;background:#1F5E66;color:#fff;font:700 15px Nunito,Arial,sans-serif;border-bottom:4px solid #B2482E;text-decoration:none">← chemistry <span style="color:#F9C4B6">that counts</span> · International GCSE Double Award chemistry labs</a><div class="wrap"><header><h1>Reactions of acids</h1><div class="ref">International GCSE Double Award · spec 2.21–2.24</div><p class="lede"><b>Aim:</b> to react hydrochloric, sulfuric and nitric acids with metals, a base, an alkali and a carbonate, identify the gas made and name the salt.</p>
+table.mini{min-width:0;font-size:.82rem}table.mini th,table.mini td{padding:4px 8px}#res input{min-width:0}td input::-webkit-inner-spin-button,td input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}td input{-moz-appearance:textfield;appearance:textfield}#res input,#resA input,#resB input,#resWrap input{min-width:56px}</style><script>/* Lab art helpers. Every item is drawn from its real size in cm times K (px per cm),
+   so apparatus in one scene is to scale with everything else in that scene. */
+window.LA=(function(){
+const G='#7d8fa3';
+function defs(){return '<defs>'+
+'<linearGradient id="laGlass" x1="0" x2="1"><stop offset="0" stop-color="#dfe9f1"/><stop offset=".22" stop-color="#ffffff"/><stop offset=".75" stop-color="#f7fbfd"/><stop offset="1" stop-color="#d6e2ec"/></linearGradient>'+
+'<linearGradient id="laWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b27c"/><stop offset="1" stop-color="#b8864d"/></linearGradient>'+
+'<linearGradient id="laWoodTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd0a2"/><stop offset="1" stop-color="#dcb983"/></linearGradient>'+
+'<linearGradient id="laMetal" x1="0" x2="1"><stop offset="0" stop-color="#5c6470"/><stop offset=".4" stop-color="#d4d9df"/><stop offset=".6" stop-color="#b7bec7"/><stop offset="1" stop-color="#4f5763"/></linearGradient>'+
+'<linearGradient id="laMetalV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cfd6"/><stop offset="1" stop-color="#6b7480"/></linearGradient>'+
+'<linearGradient id="laBench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8e1"/><stop offset=".18" stop-color="#bcc7d2"/><stop offset="1" stop-color="#a9b5c2"/></linearGradient>'+
+'<linearGradient id="laBath" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f5" stop-opacity=".55"/><stop offset="1" stop-color="#8fc3e6" stop-opacity=".6"/></linearGradient>'+
+'<pattern id="laMesh" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#9aa3ad"/><path d="M0 0L4 4M4 0L0 4" stroke="#5f6874" stroke-width=".7"/></pattern>'+
+'</defs>';}
+const f1=v=>Math.round(v*10)/10;
+function bench(w,y,h){return defs()+'<rect x="0" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#laBench)"/><rect x="0" y="'+y+'" width="'+w+'" height="2" fill="#e6ecf1"/>';}
+/* squeeze a 40 px-wide tube drawing (centre cx) to a boiling tube 2.5 cm wide at K px/cm */
+function tubeG(cx,K,wpx){const sx=f1(2.5*K/(wpx||40)*100)/100;return '<g transform="translate('+cx+' 0) scale('+sx+' 1) translate('+(-cx)+' 0)">';}
+/* wooden rack: shelf 9 cm up, 1.2 cm boards, holes every 'pitch' cm, n holes, tube radius r px */
+function rack(cx,by,K,n,pitch,r){const p=pitch*K,t=1.2*K,span=n*p+2*t,L=cx-span/2,R=L+span,sy=by-9*K;let back='',front='';
+ back+='<rect x="'+L+'" y="'+sy+'" width="'+t+'" height="'+(by-sy)+'" fill="url(#laWood)" stroke="#8a5f2e"/>';
+ back+='<rect x="'+(R-t)+'" y="'+sy+'" width="'+t+'" height="'+(by-sy)+'" fill="url(#laWood)" stroke="#8a5f2e"/>';
+ back+='<path d="M'+(L+3)+' '+sy+' L'+(L+8)+' '+(sy-4)+' L'+(R+3)+' '+(sy-4)+' L'+(R-2)+' '+sy+'Z" fill="url(#laWoodTop)" stroke="#8a5f2e"/>';
+ for(let i=0;i<n;i++)back+='<ellipse cx="'+(L+t+p/2+i*p+3)+'" cy="'+(sy-2)+'" rx="'+(r+1.5)+'" ry="1.8" fill="#5a3d1d"/>';
+ front+='<rect x="'+L+'" y="'+sy+'" width="'+span+'" height="'+t+'" rx="1.5" fill="url(#laWood)" stroke="#8a5f2e"/>';
+ front+='<rect x="'+L+'" y="'+(by-t)+'" width="'+span+'" height="'+t+'" rx="1.5" fill="url(#laWood)" stroke="#8a5f2e"/>';
+ return back+'<g class="la-front">'+front+'</g>';}
+/* beaker with spout and graduations; sizes in cm by volume */
+const BK={50:[4.2,5.5],100:[5,7],250:[7,9.5],400:[8,11],600:[9,12.5]};
+function beaker(cx,by,K,ml,lvlcm,fill,front){const [w,h]=BK[ml],W=w*K,H=h*K,L=cx-W/2,R=cx+W/2,T=by-H;let s='';
+ if(lvlcm){const wy=by-lvlcm*K;s+='<rect x="'+(L+2)+'" y="'+wy+'" width="'+(W-4)+'" height="'+(by-wy-2)+'" fill="'+(fill||'url(#laBath)')+'"/>';}
+ s+='<path d="M'+(L-0.6*K)+' '+(T-0.4*K)+' Q'+(L-0.1*K)+' '+(T-0.2*K)+' '+L+' '+(T+0.4*K)+' L'+L+' '+(by-4)+' Q'+L+' '+by+' '+(L+4)+' '+by+' L'+(R-4)+' '+by+' Q'+R+' '+by+' '+R+' '+(by-4)+' L'+R+' '+T+'" fill="none" stroke="'+G+'" stroke-width="2.5" stroke-linejoin="round"/>';
+ for(let i=1;i<=4;i++)s+='<path d="M'+(R-0.9*K)+' '+(by-i*H/5)+'h'+(0.6*K)+'" stroke="'+G+'" stroke-width="1.2"/>';
+ s+='<path d="M'+(L+0.5*K)+' '+(T+1*K)+' V'+(by-0.8*K)+'" stroke="#fff" stroke-width="3" opacity=".8"/>';
+ return front?'<g class="la-front">'+s+'</g>':s;}
+function bath(cx,by,K,label){let s=beaker(cx,by,K,250,6,null,false);
+ s+='<path class="steam" d="M'+(cx-2*K)+' '+(by-7*K)+' q-5 -8 0 -16 q5 -8 0 -16" stroke="#b9c6d3" stroke-width="2.5" fill="none" opacity=".8"/><path class="steam" d="M'+(cx+2*K)+' '+(by-7*K)+' q-5 -8 0 -16 q5 -8 0 -16" stroke="#b9c6d3" stroke-width="2.5" fill="none" opacity=".8"/>';
+ s+='<text class="lbl" x="'+(cx+3.5*K+8)+'" y="'+(by-3*K)+'" style="text-anchor:start">'+(label||'hot water')+'</text>';
+ return '<g class="la-front">'+s+'</g>';}
+function hold(cx,by,K,hot,n){return hot?bath(cx,by,K):rack(cx,by,K,n||3,3.5,1.25*K);}
+/* Bunsen burner 16 cm tall, base 9 cm, barrel 1.2 cm; returns markup; top of barrel = by-16K */
+function bunsen(cx,by,K,air){const top=by-16*K,bw=1.2*K,bh=1.2*K,bd=9*K;let s='';
+ s+='<path d="M'+(cx-0.6*K)+' '+(by-2.2*K)+' L'+(cx-5.5*K)+' '+(by-1.8*K)+'" stroke="#e0703a" stroke-width="'+Math.max(3,0.7*K)+'" stroke-linecap="round"/>';
+ s+='<path d="M'+(cx-bd/2)+' '+by+' L'+(cx-bd/2+0.6*K)+' '+(by-bh)+' L'+(cx+bd/2-0.6*K)+' '+(by-bh)+' L'+(cx+bd/2)+' '+by+'Z" fill="url(#laMetalV)" stroke="#4b5563"/>';
+ s+='<rect x="'+(cx-bw/2)+'" y="'+top+'" width="'+bw+'" height="'+(16*K-bh)+'" fill="url(#laMetal)" stroke="#4b5563"/>';
+ s+='<rect x="'+(cx-bw/2-0.25*K)+'" y="'+(by-4.5*K)+'" width="'+(bw+0.5*K)+'" height="'+(1.6*K)+'" rx="1" fill="url(#laMetal)" stroke="#4b5563"/>';
+ s+='<rect x="'+(cx-0.3*K)+'" y="'+(by-4.2*K)+'" width="'+(0.6*K)+'" height="'+(0.9*K)+'" fill="'+(air===false?'#4b5563':'#1f2933')+'"/>';
+ return s;}
+function bunsenTop(by,K){return by-16*K;}
+/* blue flame (air hole open) about 6 cm tall */
+function flame(cx,ty,K,col,hcm){const hh=(hcm||6)*K,w=0.75*K;return '<path d="M'+(cx-0.6*K)+' '+ty+' Q'+(cx-w)+' '+(ty-hh*0.45)+' '+cx+' '+(ty-hh)+' Q'+(cx+w)+' '+(ty-hh*0.45)+' '+(cx+0.6*K)+' '+ty+'Z" fill="'+(col||'#6f9bf2')+'" opacity=".85"/><path d="M'+(cx-0.5*K)+' '+ty+' Q'+cx+' '+(ty-hh*0.55)+' '+(cx+0.5*K)+' '+ty+'Z" fill="#2f5fd0" opacity=".75"/>';}
+/* retort stand: base 20 x 1.2 cm, rod 1.2 cm wide from top to base; dir = side the base points to */
+function stand(rx,top,by,K,dir){dir=dir||1;const L=dir>0?rx-3*K:rx-17*K;let s='';
+ s+='<rect x="'+L+'" y="'+(by-1.2*K)+'" width="'+(20*K)+'" height="'+(1.2*K)+'" rx="2" fill="url(#laMetalV)" stroke="#3f4752"/>';
+ s+='<rect x="'+(rx-0.6*K)+'" y="'+top+'" width="'+(1.2*K)+'" height="'+(by-1.2*K-top)+'" fill="url(#laMetal)" stroke="#4b5563" stroke-width=".8"/>';
+ return s;}
+/* boss + clamp from rod rx to an object centred (cx,cy) of half-width hw px; ang rotates the jaws with the object */
+function clamp(rx,cx,cy,hw,K,ang){ang=ang||0;const dir=cx>rx?1:-1,b=2.4*K;let s='';const ex=cx-dir*(hw+0.6*K);
+ s+='<path d="M'+rx+' '+cy+' L'+ex+' '+cy+'" stroke="#6b7480" stroke-width="'+(0.8*K)+'"/>';
+ s+='<rect x="'+(rx-b/2)+'" y="'+(cy-b/2)+'" width="'+b+'" height="'+b+'" rx="2" fill="#3f4752"/><rect x="'+(rx+dir*b/2-(dir>0?0:0.8*K))+'" y="'+(cy-0.3*K)+'" width="'+(0.8*K)+'" height="'+(0.6*K)+'" fill="#3f4752"/>';
+ const j=2*K,pt=0.6*K;
+ s+='<g transform="rotate('+ang+' '+cx+' '+cy+')"><path d="M'+(ex)+' '+(cy-j)+' V'+(cy+j)+'" stroke="#6b7480" stroke-width="'+(0.5*K)+'"/>'+
+ '<rect x="'+(cx-hw-pt)+'" y="'+(cy-j)+'" width="'+pt+'" height="'+(2*j)+'" rx="1" fill="#c0392b" opacity=".85"/><rect x="'+(cx+hw)+'" y="'+(cy-j)+'" width="'+pt+'" height="'+(2*j)+'" rx="1" fill="#c0392b" opacity=".85"/>'+
+ '<path d="M'+(cx-hw-pt)+' '+(cy-j)+' H'+(cx+hw+pt)+' M'+(cx-hw-pt)+' '+(cy+j)+' H'+(cx+hw+pt)+'" stroke="#6b7480" stroke-width="'+(0.3*K)+'"/></g>';
+ return s;}
+/* clamp jaws around a horizontal object (boss behind, on the rod) */
+function hclamp(rx,cy,hh,K){const j=2*K,pt=0.6*K;return '<rect x="'+(rx-j)+'" y="'+(cy-hh-pt)+'" width="'+(2*j)+'" height="'+pt+'" rx="1" fill="#c0392b" opacity=".85"/><rect x="'+(rx-j)+'" y="'+(cy+hh)+'" width="'+(2*j)+'" height="'+pt+'" rx="1" fill="#c0392b" opacity=".85"/>';}
+/* dropping pipette 10 cm long (teat 3 cm), tip at (x,ty) */
+function pip(x,ty,K){const top=ty-10*K,tw=0.35*K,teat=3*K,tb=0.65*K;
+ return '<path d="M'+(x-tw)+' '+(top+teat)+' L'+(x-tw)+' '+(ty-1.5*K)+' L'+(x-1)+' '+ty+' L'+(x+1)+' '+ty+' L'+(x+tw)+' '+(ty-1.5*K)+' L'+(x+tw)+' '+(top+teat)+'Z" fill="url(#laGlass)" stroke="'+G+'" stroke-width="1.2"/><path d="M'+(x-tb)+' '+(top+teat)+' L'+(x-tb)+' '+(top+tb)+' Q'+(x-tb)+' '+top+' '+x+' '+top+' Q'+(x+tb)+' '+top+' '+(x+tb)+' '+(top+tb)+' L'+(x+tb)+' '+(top+teat)+'Z" fill="#e07a5f" stroke="#a14d36"/>';}
+/* tripod 22 cm tall, top ring 13 cm, legs splay to 18 cm; gauze 15 cm on top. Top surface = by-22K */
+function tripod(cx,by,K){const ty=by-22*K,w=13*K,lw=Math.max(3,0.6*K);let s='';
+ s+='<path d="M'+(cx-w/2+0.5*K)+' '+(ty+0.6*K)+' L'+(cx-9*K)+' '+by+' M'+(cx+w/2-0.5*K)+' '+(ty+0.6*K)+' L'+(cx+9*K)+' '+by+'" stroke="#3f4752" stroke-width="'+lw+'" stroke-linecap="round"/>';
+ s+='<rect x="'+(cx-w/2)+'" y="'+(ty+0.3*K)+'" width="'+w+'" height="'+(0.7*K)+'" rx="1" fill="#4b5563"/>';
+ s+='<rect x="'+(cx-7.5*K)+'" y="'+ty+'" width="'+(15*K)+'" height="'+(0.35*K)+'" fill="url(#laMesh)"/><rect x="'+(cx-3.5*K)+'" y="'+ty+'" width="'+(7*K)+'" height="'+(0.35*K)+'" fill="#eae6dc"/>';
+ return s;}
+/* thermometer 30 cm x 0.7 cm with bulb at (x,by) and red column h px above the bulb */
+function therm(x,bulbY,K,h){const w=0.7*K,top=bulbY-30*K;return '<rect x="'+(x-w/2)+'" y="'+top+'" width="'+w+'" height="'+(bulbY-top)+'" rx="'+(w/2)+'" fill="#fff" stroke="'+G+'"/><ellipse cx="'+x+'" cy="'+bulbY+'" rx="'+(w*0.42)+'" ry="'+(w*0.9)+'" fill="#d23c2a"/>'+(h?'<rect x="'+(x-w*0.15)+'" y="'+(bulbY-h)+'" width="'+(w*0.3)+'" height="'+h+'" fill="#d23c2a"/>':'');}
+function bung(cx,ty,K,dcm){const w=(dcm||2.5)*K;return '<path d="M'+(cx-w/2-0.2*K)+' '+(ty-1*K)+' L'+(cx+w/2+0.2*K)+' '+(ty-1*K)+' L'+(cx+w/2-0.15*K)+' '+(ty+1.6*K)+' L'+(cx-w/2+0.15*K)+' '+(ty+1.6*K)+'Z" fill="#8b5a3c" stroke="#5e3b22"/>';}
+/* boiling tube (open) at K: cx, top y, length cm, diameter cm */
+function tube(cx,ty,K,lcm,dcm,ang,fill){const r=(dcm||2.5)*K/2,b=ty+(lcm||15)*K-r;return '<path d="M'+(cx-r)+' '+ty+' V'+b+' A'+r+' '+r+' 0 0 0 '+(cx+r)+' '+b+' V'+ty+'" fill="'+(fill||'#fff')+'" stroke="'+G+'" stroke-width="'+(K>=10?2.5:2)+'"/>';}
+function liq(cx,ty,K,lcm,dcm,lv,fill,op){const r=dcm*K/2-1.2,b=ty+lcm*K-dcm*K/2,top=ty+lcm*K-1.2-lv*K;return '<path d="M'+(cx-r)+' '+top+' V'+b+' A'+r+' '+r+' 0 0 0 '+(cx+r)+' '+b+' V'+top+'Z" fill="'+fill+'"'+(op!=null?' opacity="'+op+'"':'')+'/>';}
+function post(svg){if(!svg)return;svg.querySelectorAll('path,rect').forEach(e=>{if(e.getAttribute('stroke')===G&&(e.getAttribute('fill')==='#fff'||e.getAttribute('fill')==='#f7fafa'))e.setAttribute('fill','url(#laGlass)');});
+ svg.querySelectorAll('g.la-front').forEach(g=>svg.appendChild(g));}
+return {defs,bench,tubeG,rack,beaker,bath,hold,bunsen,bunsenTop,flame,stand,clamp,hclamp,pip,tripod,therm,bung,tube,liq,post};})();
+</script>
+</head><body><a href="Start%20here%20-%20IGCSE%20chemistry%20labs.html" style="position:sticky;top:0;z-index:9999;display:block;padding:8px 16px;background:#1F5E66;color:#fff;font:700 15px Nunito,Arial,sans-serif;border-bottom:4px solid #B2482E;text-decoration:none">← chemistry <span style="color:#F9C4B6">that counts</span> · International GCSE Double Award chemistry labs</a><div class="wrap"><header><h1>Reactions of acids</h1><div class="ref">International GCSE Double Award · spec 2.21–2.24</div><p class="lede"><b>Aim:</b> to react hydrochloric, sulfuric and nitric acids with metals, a base, an alkali and a carbonate, identify the gas made and name the salt.</p>
 <details class="safety"><summary>Safety</summary><ul><li>Wear eye protection throughout.</li><li>Dilute acids and sodium hydroxide are irritants: wash splashes off with water.</li><li>Hydrogen is flammable: test only small amounts with a lighted splint.</li><li>Warm copper(II) oxide mixtures gently; do not boil.</li></ul></details></header>
 <div class="tabs" id="tabRow" role="tablist" aria-label="Sections"><button type="button" class="tab" role="tab" id="tabLab" aria-selected="true" aria-controls="panelLab">1 · The practical</button><button type="button" class="tab" role="tab" id="tabExam" aria-selected="false" aria-controls="panelExam" tabindex="-1">2 · Exam practice</button></div>
 <div class="panel" id="panelLab" role="tabpanel" aria-labelledby="tabLab">
@@ -407,20 +493,19 @@ const IT=[{id:'HCl',name:'dilute HCl',svg:tube('#eef6fb')},{id:'H2SO4',name:'dil
  {id:'splint',name:'lighted splint',svg:ic('<rect x="21" y="18" width="4" height="36" fill="#c89b5b"/><path d="M23 4 Q15 14 23 20 Q31 14 23 4Z" fill="#f2a541"/>')},{id:'lime',name:'limewater',svg:ICON.bottle('#eef6fb','Ca(OH)₂')}];
 let st,M,sh;
 function init(){stopTimers();st={a:null,r:null,obs:{},gas:null,warm:false,anim:null};M=Method($('method'),STEPS);sh.set(IT);draw();bk();$('cur').innerHTML='&nbsp;';say('Start with step 1: drag a tube of <b>acid</b> onto the bench.');}
-function draw(){let s='<rect x="0" y="262" width="520" height="18" fill="#d5dde6"/>';
+function draw(){let s=LA.bench(520,262,18)+'';
  if(st.a){let col='#eef6fb';const r=st.r;if(r==='NaOH')col=st.anim&&st.anim.done?'#4fb648':'#d7191c';if(r==='CuO')col=st.anim&&st.anim.done?'#6fb0e3':'#eef6fb';
   if(!st.r&&false)col='#eef6fb';
-  s+='<rect x="120" y="120" width="140" height="12" rx="3" fill="#8a94a3"/><path d="M170 70 V230 A20 20 0 0 0 210 230 V70" fill="#fff" stroke="#7d8fa3" stroke-width="3"/><path d="M173 160 V230 A17 17 0 0 0 207 230 V160 Z" fill="'+col+'"/>';
+  s+=LA.hold(190,262,12,r==='CuO')+LA.tubeG(190,12)+'<path d="M170 70 V230 A20 20 0 0 0 210 230 V70" fill="#fff" stroke="#7d8fa3" stroke-width="3"/><path d="M173 160 V230 A17 17 0 0 0 207 230 V160 Z" fill="'+col+'"/>';
   if(r==='CuO'&&!(st.anim&&st.anim.done))for(let i=0;i<6;i++)s+='<circle cx="'+(180+i*4)+'" cy="'+(240-(i%2)*4)+'" r="3" fill="#222"/>';
-  if(r==='CuO')s+='<path d="M175 262 q8 -16 8 -22 q0 6 8 22Z" fill="#5b8def"/>';
   if(r==='Mg'&&!(st.anim&&st.anim.done))s+='<path d="M180 220 q8 -10 18 0" stroke="#b8c0c8" stroke-width="4" fill="none"/>';
   if(r==='Zn')s+='<circle cx="183" cy="238" r="6" fill="#9aa3ad"/><circle cx="197" cy="236" r="5" fill="#8a94a3"/>';
   if(r==='CaCO3'&&!(st.anim&&st.anim.done))s+='<rect x="180" y="232" width="10" height="8" fill="#efeae0" stroke="#bbb"/><rect x="192" y="236" width="9" height="7" fill="#efeae0" stroke="#bbb"/>';
   if(r&&RE[r].g&&st.anim&&!st.anim.stop){const n=r==='Mg'?9:r==='CaCO3'?7:4;for(let i=0;i<n;i++)s+='<circle cx="'+(178+(i*7)%26)+'" cy="230" r="3.5" fill="#fff" stroke="#9ab"><animate attributeName="cy" values="236;165" dur="'+(0.6+i*0.15).toFixed(2)+'s" repeatCount="indefinite"/></circle>';}
-  if(st.anim&&st.anim.pop)s+='<text x="60" y="80" font-size="30" font-weight="900" fill="#B2482E" font-family="Nunito,Arial,sans-serif">POP!</text><rect x="206" y="10" width="6" height="64" fill="#c89b5b" transform="rotate(25 209 70)"/>';
-  if(st.anim&&st.anim.lime){s+='<path d="M190 70 V40 H360 V160" fill="none" stroke="#7d8fa3" stroke-width="4"/><path d="M330 120 V230 A30 30 0 0 0 390 230 V120" fill="#fff" stroke="#7d8fa3" stroke-width="3"/><path d="M333 170 V230 A27 27 0 0 0 387 230 V170 Z" fill="'+st.anim.lime+'"/>';}
+  s+='</g>';if(st.anim&&st.anim.pop)s+='<text x="60" y="80" font-size="30" font-weight="900" fill="#B2482E" font-family="Nunito,Arial,sans-serif">POP!</text><rect x="206.5" y="-110" width="5" height="180" fill="#c89b5b" transform="rotate(25 209 70)"/>';
+  if(st.anim&&st.anim.lime){s+=LA.bung(190,70,12)+LA.rack(360,262,12,1,2.6,10)+LA.tube(360,67,12,15,1.6)+LA.liq(360,67,12,15,1.6,6,st.anim.lime)+'<path d="M190 58 V40 H360 V225" fill="none" stroke="#7d8fa3" stroke-width="5" stroke-linejoin="round"/><text class="lbl" x="378" y="110" style="text-anchor:start">limewater</text>';}
   s+='<text class="lbl" x="14" y="275" style="text-anchor:start;font-size:12px;fill:#1c2736">'+AC[st.a].n+(r?' + '+RE[r].n:'')+'</text>';}
- $('sv').innerHTML=s;}
+ $('sv').innerHTML=s;LA.post($('sv'));}
 function bk(){let h='<thead><tr><th></th>'+AK.map(a=>'<th>'+a.replace('2','₂').replace('4','₄').replace('3','₃')+'</th>').join('')+'</tr></thead><tbody>';
  RK.forEach(r=>{h+='<tr><th>'+RE[r].n.replace(' + indicator','')+'</th>'+AK.map(a=>'<td>'+(ok(a,r)?(st.obs[a+r]?'✓':''):'—')+'</td>').join('')+'</tr>';});$('book').innerHTML=h+'</tbody>';}
 function onUse(id){

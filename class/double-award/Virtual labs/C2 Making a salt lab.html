@@ -181,17 +181,16 @@ ol.qs li{max-width:72ch}
 <defs>
 <clipPath id="cB"><path d="M163 98 L167 196 L253 196 L257 98Z"/></clipPath>
 <clipPath id="cF"><path d="M196 175 L196 205 L160 278 Q157 285 165 285 L255 285 Q263 285 260 278 L224 205 L224 175Z"/></clipPath>
-<clipPath id="cE"><path d="M150 160 Q210 232 270 160Z"/></clipPath>
+<clipPath id="cE"><path d="M161 158 C163 187 186 195 210 195 C234 195 257 187 259 158Z"/></clipPath>
 </defs>
-<rect x="0" y="285" width="420" height="15" fill="#d5dde6"/>
+<defs><linearGradient id="laGlass" x1="0" x2="1"><stop offset="0" stop-color="#dfe9f1"/><stop offset=".22" stop-color="#ffffff"/><stop offset=".75" stop-color="#f7fbfd"/><stop offset="1" stop-color="#d6e2ec"/></linearGradient><linearGradient id="laWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b27c"/><stop offset="1" stop-color="#b8864d"/></linearGradient><linearGradient id="laWoodTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd0a2"/><stop offset="1" stop-color="#dcb983"/></linearGradient><linearGradient id="laMetal" x1="0" x2="1"><stop offset="0" stop-color="#5c6470"/><stop offset=".4" stop-color="#d4d9df"/><stop offset=".6" stop-color="#b7bec7"/><stop offset="1" stop-color="#4f5763"/></linearGradient><linearGradient id="laMetalV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cfd6"/><stop offset="1" stop-color="#6b7480"/></linearGradient><linearGradient id="laBench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8e1"/><stop offset=".18" stop-color="#bcc7d2"/><stop offset="1" stop-color="#a9b5c2"/></linearGradient><linearGradient id="laBath" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f5" stop-opacity=".55"/><stop offset="1" stop-color="#8fc3e6" stop-opacity=".6"/></linearGradient><pattern id="laMesh" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#9aa3ad"/><path d="M0 0L4 4M4 0L0 4" stroke="#5f6874" stroke-width=".7"/></pattern></defs><rect x="0" y="285" width="420" height="15" fill="url(#laBench)"/><rect x="0" y="285" width="420" height="2" fill="#e6ecf1"/>
 <g id="gHeat">
-<rect x="140" y="198" width="140" height="5" rx="1" fill="#9aa3ad"/>
-<path class="metal" d="M150 203 L134 285 M270 203 L286 285"/>
-<g id="flame" class="hide"><path class="flame" d="M210 196 Q198 214 210 232 Q222 214 210 196Z" fill="#5b8def" opacity=".9"/><path class="flame" d="M210 210 Q205 222 210 232 Q215 222 210 210Z" fill="#c9dcff"/></g>
-<rect x="203" y="232" width="14" height="42" fill="#8a94a3"/><rect x="186" y="274" width="48" height="11" rx="2" fill="#4b5563"/>
+<path d="M162 113.8 L138 285 M258 113.8 L282 285" stroke="#3f4752" stroke-width="4.8" stroke-linecap="round"/><rect x="158" y="111.4" width="104" height="5.6" rx="1" fill="#4b5563"/><rect x="150" y="109" width="120" height="2.8" fill="url(#laMesh)"/><rect x="182" y="109" width="56" height="2.8" fill="#eae6dc"/>
+<g id="flame" class="hide"><path d="M205.2 157 Q204 135.4 210 109 Q216 135.4 214.8 157Z" fill="#6f9bf2" opacity=".85"/><path d="M206 157 Q210 130.6 214 157Z" fill="#2f5fd0" opacity=".75"/></g>
+<path d="M205.2 267.4 L166 270.6" stroke="#e0703a" stroke-width="5.6" stroke-linecap="round"/><path d="M174 285 L178.8 275.4 L241.2 275.4 L246 285Z" fill="url(#laMetalV)" stroke="#4b5563"/><rect x="205.2" y="157" width="9.6" height="118.4" fill="url(#laMetal)" stroke="#4b5563"/><rect x="203.2" y="249" width="13.6" height="12.8" rx="1" fill="url(#laMetal)" stroke="#4b5563"/><rect x="207.6" y="251.4" width="4.8" height="7.2" fill="#1f2933"/>
 <text class="lbl" x="210" y="298" fill="#fff">Bunsen burner</text>
 </g>
-<g id="gBeaker">
+<g id="gBeaker"><g transform="translate(210 109) scale(.67) translate(-210 -198)">
 <rect id="bLiq" class="liq" x="150" y="100" width="120" height="96" clip-path="url(#cB)" fill="rgba(185,215,240,.5)" style="transform:scaleY(0)"/>
 <ellipse id="pile" cx="210" cy="193" rx="0" ry="0" fill="#1b1b1b"/>
 <g id="fallG"></g>
@@ -199,40 +198,39 @@ ol.qs li{max-width:72ch}
 <path d="M248 120h8M248 140h8M248 160h8M248 180h8" stroke="#7d8fa3" stroke-width="1.5"/>
 <path class="shine" d="M172 110 L175 180"/>
 <g id="bSteam" class="hide"><path class="steam" d="M190 92 q-6 -10 0 -20 q6 -10 0 -20" stroke="#b9c6d3" stroke-width="3" fill="none"/><path class="steam" style="animation-delay:.6s" d="M225 92 q-6 -10 0 -20 q6 -10 0 -20" stroke="#b9c6d3" stroke-width="3" fill="none"/></g>
-<line id="bRod" class="hide" x1="236" y1="62" x2="212" y2="190" stroke="#a9c3d9" stroke-width="5" stroke-linecap="round"/>
-<text class="lbl" x="335" y="150" id="bTemp"></text>
+<line id="bRod" class="hide" x1="267" y1="-103" x2="212" y2="190" stroke="#a9c3d9" stroke-width="5" stroke-linecap="round"/>
+</g><text class="lbl" x="310" y="70" id="bTemp"></text>
 </g>
 <g id="gFilter" class="hide">
-<rect id="fLiq" class="liq" x="150" y="215" width="120" height="70" clip-path="url(#cF)" fill="rgba(40,130,220,.7)" style="transform:scaleY(0)"/>
+<g transform="translate(210 0) scale(.68 1) translate(-210 0)"><rect id="fLiq" class="liq" x="150" y="215" width="120" height="70" clip-path="url(#cF)" fill="rgba(40,130,220,.7)" style="transform:scaleY(0)"/>
 <path class="glass" d="M196 175 L196 205 L160 278 Q157 285 165 285 L255 285 Q263 285 260 278 L224 205 L224 175"/>
 <path d="M160 95 L260 95 L216 150 L216 188 L204 188 L204 150 Z" fill="none" stroke="#7d8fa3" stroke-width="3" stroke-linejoin="round"/>
 <path d="M167 98 L253 98 L210 150Z" fill="#fff" stroke="#d6dce3"/>
 <path id="fFun" class="fade" d="M180 112 L240 112 L210 147Z" fill="rgba(40,130,220,.7)" opacity="0"/>
 <path id="fRes" class="fade" d="M197 136 L223 136 L210 150Z" fill="#1b1b1b" opacity="0"/>
-<circle id="fDrip" class="drip hide" cx="210" cy="192" r="3.5" fill="rgba(40,130,220,.9)"/>
+<circle id="fDrip" class="drip hide" cx="210" cy="192" r="3.5" fill="rgba(40,130,220,.9)"/></g>
 <g id="pourB" class="fade" opacity="0" transform="translate(222 20) rotate(-60 40 40)">
-<rect x="20" y="10" width="44" height="56" rx="3" fill="#fff" stroke="#7d8fa3" stroke-width="3"/>
-<rect x="23" y="38" width="38" height="25" fill="rgba(40,130,220,.7)"/>
+<rect x="14" y="-6" width="56" height="76" rx="3" fill="#fff" stroke="#7d8fa3" stroke-width="2.5"/>
+<rect x="17" y="40" width="50" height="27" fill="rgba(40,130,220,.7)"/>
 </g>
 <text class="lbl" x="330" y="125">filter paper</text><text class="lbl" x="330" y="250">blue filtrate</text>
 <text class="lbl" x="90" y="160" id="resLbl" opacity="0">black residue</text>
 </g>
-<g id="gEvap" class="hide">
+<g id="gEvap" class="hide"><g transform="translate(210 109) scale(.67) translate(-210 -199)">
 <g id="basin" style="transition:transform 1.2s ease">
-<path d="M146 158 Q210 240 274 158Z" fill="#f4f1ea"/>
-<rect id="eLiq" class="liq" x="140" y="160" width="140" height="36" clip-path="url(#cE)" fill="rgba(40,130,220,.6)" style="transform:scaleY(1)"/>
-<path id="eCrust" class="hide" d="M156 166 Q210 230 264 166 Q210 214 156 166Z" fill="#f7f7f2" stroke="#d8d8cc"/>
+<path d="M155 156 C157 191 184 200 210 200 C236 200 263 191 265 156Z" fill="#fbfaf6"/>
+<rect id="eLiq" class="liq" x="150" y="168" width="120" height="28" clip-path="url(#cE)" fill="rgba(40,130,220,.6)" style="transform:scaleY(1)"/>
+<path id="eCrust" class="hide" d="M166 176 C172 190 190 194 210 194 C230 194 248 190 254 176 C236 185 184 185 166 176Z" fill="#f7f7f2" stroke="#d8d8cc"/>
 <g id="xtals"></g>
-<path d="M146 158 Q210 240 274 158" fill="none" stroke="#9aa3ad" stroke-width="3"/>
-<path d="M272 158 L280 153" stroke="#9aa3ad" stroke-width="3" stroke-linecap="round"/>
+<path d="M155 156 C157 191 184 200 210 200 C236 200 263 191 265 156" fill="none" stroke="#9aa3ad" stroke-width="3"/><path d="M160 157 C162 188 186 196 210 196 C234 196 258 188 260 157" fill="none" stroke="#d9d6cc" stroke-width="1.2"/><path d="M153 156 H267" stroke="#9aa3ad" stroke-width="3" stroke-linecap="round"/><path d="M265 156 L273 151" stroke="#9aa3ad" stroke-width="3" stroke-linecap="round"/>
 <g id="eSteam" class="hide"><path class="steam" d="M185 150 q-6 -10 0 -20 q6 -10 0 -20" stroke="#b9c6d3" stroke-width="3" fill="none"/><path class="steam" style="animation-delay:.5s" d="M210 150 q-6 -10 0 -20 q6 -10 0 -20" stroke="#b9c6d3" stroke-width="3" fill="none"/><path class="steam" style="animation-delay:1s" d="M236 150 q-6 -10 0 -20 q6 -10 0 -20" stroke="#b9c6d3" stroke-width="3" fill="none"/></g>
 </g>
 <g id="eRod" style="transition:transform .6s ease">
-<line x1="330" y1="40" x2="290" y2="140" stroke="#a9c3d9" stroke-width="5" stroke-linecap="round"/>
+<line x1="453" y1="-27" x2="244" y2="185" stroke="#a9c3d9" stroke-width="7" stroke-linecap="round"/>
 <g id="eRodX" class="hide"><path d="M288 140 l4 -5 l4 5 l-4 4z M293 133 l3 -4 l3 4 l-3 3z M285 134 l3 -4 l3 4 l-3 3z" fill="#2f7fd6" stroke="#1b5aa6" stroke-width=".8"/></g>
-<text class="lbl" x="345" y="34">glass rod</text>
+<text class="lbl" x="420" y="120">glass rod</text>
 </g>
-<text class="lbl" x="210" y="40" id="tl" style="font-size:16px;fill:#1F5E66"></text>
+</g><text class="lbl" x="210" y="40" id="tl" style="font-size:16px;fill:#1F5E66"></text>
 </g>
 <g id="gDry" class="hide">
 <ellipse cx="210" cy="268" rx="120" ry="17" fill="#fff" stroke="#c9d1da" stroke-width="2"/>
@@ -448,7 +446,7 @@ const M=Method($('method'),STEPS);
 const shelf=Shelf($('shelf'),$('scene'),$('hint'),use);
 let s;
 function xtalPts(x,y,k){return [x,y-k,x+k*.8,y,x,y+k*.6,x-k*.8,y].join(' ');}
-const XPOS=[[178,182,9],[200,190,11],[226,186,10],[244,176,7],[190,172,6],[214,176,8],[234,192,6],[168,170,5],[206,198,7]];
+const XPOS=[[186,184,6],[202,189,7],[222,188,7],[238,180,5],[194,178,5],[213,182,6],[230,189,5],[178,178,4],[206,192,5]];
 function init(){
 stopTimers();
 s={added:0,dis:0,undis:0,cap:4+Math.floor(Math.random()*3),excess:false,level:1,heating:false,rod:false,busy:false,failed:false,mass:null};
@@ -573,7 +571,7 @@ if(!s.heating&&!M.has(4)){M.tick(4);refresh();}}
 });
 $('bCool').addEventListener('click',()=>{
 if(s.busy)return;s.busy=true;
-show('gHeat',false);$('basin').style.transform='translateY(84px)';$('eRod').style.transform='translate(40px,-200px)';
+show('gHeat',false);$('basin').style.transform='translateY(263px)';$('eRod').style.transform='translate(40px,-200px)';
 const X=$('xtals');X.innerHTML=XPOS.map(p=>'<polygon class="liq" points="'+xtalPts(p[0],p[1],p[2])+'" fill="#2f7fd6" stroke="#1b5aa6" stroke-width="1" style="transform:scale(0)"/>').join('');
 const times=['1 hour','6 hours','1 day','2 days','3 days'];
 times.forEach((t,i)=>later(()=>{
